@@ -15,6 +15,13 @@ const PROJECTS = [
     tags: ["UX Research", "Web", "Responsive", "Product Design"],
     desc: "A digital interface that automates manual archival processes into integrated workflows — end-to-end management, traceability, and compliance for physical and digital documents.",
     video: "assets/portal-archivo.mp4", image: "assets/portal-archivo.png",
+    dur: "0:12",
+    shots: [
+      { src: "assets/shots/portal-archivo-1.jpg", cap: "Sign-in to the Portal de Archivo" },
+      { src: "assets/shots/portal-archivo-2.jpg", cap: "Loan tracking dashboard: pending, overdue and lent requests at a glance" },
+      { src: "assets/shots/portal-archivo-3.jpg", cap: "Filtered to overdue requests, with the status highlighted" },
+      { src: "assets/shots/portal-archivo-4.jpg", cap: "Request detail with a four-step progress bar: Sent, In progress, Validation, Archived" }
+    ],
     sections: {
       Overview: "Portal Archivo is a digital document management platform designed to transform manual archival processes into a centralized, traceable, and fully digital workflow. The product enables end-to-end management of document storage, loans, returns, and access control for both physical and digital files, ensuring operational efficiency and regulatory compliance. The platform guides users through each step of the document lifecycle, reducing friction while maintaining strict control over sensitive information.",
       Challenge: "Document management processes were fragmented and heavily dependent on manual steps, creating inefficiencies, limited traceability, and high operational risk. The lack of a unified system made it difficult to manage document storage, track physical movements, and control access across different user roles. Additionally, users with low system experience needed an intuitive solution that could guide them through complex workflows without increasing training overhead.",
@@ -29,6 +36,13 @@ const PROJECTS = [
     tags: ["UX UI Design", "Web", "Responsive", "Product Design"],
     desc: "An interactive vehicle marketplace within gtc.com.gt — from browsing the landing page to selecting a vehicle, requesting a quote, and completing an immediate prequalification.",
     video: "assets/marketplace-vehiculos.mp4", image: "assets/marketplace-vehiculos.png",
+    dur: "0:29",
+    shots: [
+      { src: "assets/shots/marketplace-vehiculos-1.jpg", cap: "Search by vehicle type, year, fuel and dealership, with multi-select options" },
+      { src: "assets/shots/marketplace-vehiculos-2.jpg", cap: "Brand shortcuts and the most searched vehicles" },
+      { src: "assets/shots/marketplace-vehiculos-3.jpg", cap: "Vehicle detail: price and an instant payment calculator" },
+      { src: "assets/shots/marketplace-vehiculos-4.jpg", cap: "Specifications and dealership location" }
+    ],
     sections: {
       Overview: "The Vehicle Marketplace is a visual and interactive experience designed within gtc.com.gt to allow users to fully explore the vehicle purchasing journey — from initial browsing to quotation and immediate prequalification. The platform supports both exploratory users with no purchase intent and users ready to select a vehicle and start a financial process. The solution prioritizes clarity, personalization, and guided decision-making across the entire experience.",
       Challenge: "Users interested in purchasing a vehicle faced fragmented journeys, limited financial visibility, and unclear paths between exploration and formal acquisition. There was a need to validate whether users could confidently move from browsing to prequalification without friction, confusion, or easy abandonment. Additionally, the marketplace needed to support multiple user intents — casual exploration, comparison, financial simulation, and formal acquisition — within a single coherent experience.",
@@ -42,7 +56,15 @@ const PROJECTS = [
     role: "Lead Designer", scope: "UX UI · Product Design",
     tags: ["UX UI Design", "Web", "Responsive", "Product Design"],
     desc: "A real estate landing that centralizes 280+ projects in Guatemala with a fast, personalized experience and 100% digital mortgage prequalification.",
-    video: "assets/vivienda-gtc.mp4", image: "assets/vivienda-gtc.png",
+    video: "assets/vivienda-gtc.mp4", image: "assets/vivienda-gtc.png", poster: "assets/shots/vivienda-gtc-hero.jpg",
+    dur: "0:25",
+    shots: [
+      { src: "assets/shots/vivienda-gtc-1.jpg", cap: "Landing: a search-led hero to find a property" },
+      { src: "assets/shots/vivienda-gtc-2.jpg", cap: "Search filters: location, property type and monthly payment" },
+      { src: "assets/shots/vivienda-gtc-3.jpg", cap: "Results: property cards with price, location and key specs" },
+      { src: "assets/shots/vivienda-gtc-4.jpg", cap: "Project detail: floor plans by unit" },
+      { src: "assets/shots/vivienda-gtc-5.jpg", cap: "Mortgage calculator: estimated monthly payment to start prequalification" }
+    ],
     sections: {
       Overview: "Vivienda GTC is a real estate landing page designed to centralize over 280 housing projects across Guatemala, offering users a fast, accessible, and personalized browsing experience. The platform connects qualified prospects directly with developers while enabling 100% digital mortgage prequalification through Banco G&T Continental. The solution aims to simplify property discovery and accelerate access to financing opportunities in a single digital experience.",
       Challenge: "Real estate discovery was fragmented across multiple sources, making it difficult for users to explore available projects, compare options, and understand financing possibilities early in the journey. There was a need to create a centralized experience that could scale content, support different search behaviors, and reduce friction between exploration and financial decision-making. Additionally, the platform needed to provide immediate feedback through mortgage simulations and prequalification, while ensuring clarity and accessibility across devices.",
@@ -56,7 +78,13 @@ const PROJECTS = [
     role: "Lead Designer", scope: "UX UI · Product Design",
     tags: ["UX UI Design", "Web", "Responsive", "Product Design"],
     desc: "A dedicated section displaying the real-time USD → GTQ exchange rate, with clear and accessible currency conversion information.",
-    video: "assets/tipo-de-cambio.mp4", image: "assets/tipo-de-cambio.png",
+    video: "assets/tipo-de-cambio.mp4", image: "assets/tipo-de-cambio.png", poster: "assets/shots/tipo-de-cambio-hero.jpg",
+    dur: "0:17",
+    shots: [
+      { src: "assets/shots/tipo-de-cambio-1.jpg", cap: "Entry point: a floating Tipo de Cambio button available across the site" },
+      { src: "assets/shots/tipo-de-cambio-2.jpg", cap: "Quick converter: USD to GTQ with buy and sell rates for digital banking and branch" },
+      { src: "assets/shots/tipo-de-cambio-3.jpg", cap: "In-page section: the exchange rate card with the same converter" }
+    ],
     sections: {
       Overview: "The Exchange Rate project focused on designing a dedicated section that allows users to view the real-time exchange rate from US dollars (USD) to Guatemalan quetzals (GTQ). The solution provides clear, reliable, and easily accessible currency information within the platform. The feature supports users who require quick financial reference as part of broader decision-making and transactional flows.",
       Challenge: "Users needed a simple and trustworthy way to check the current exchange rate without leaving the platform or navigating complex financial tools. Existing solutions were either hidden, unintuitive, or overloaded with unnecessary information. The main challenge was to surface critical exchange rate data clearly, ensuring accuracy, readability, and contextual relevance without adding friction to the user experience.",
@@ -150,6 +178,99 @@ const caseEl = document.getElementById("case");
 const caseScroll = caseEl.querySelector(".case__scroll");
 let activeCase = -1, lastFocus = null;
 
+/* ----- Walkthrough player: poster + play button (no autoplay, nothing heavy loads until asked) ----- */
+function renderPlayer(p) {
+  const media = document.getElementById("case-media");
+  media.innerHTML = "";
+  const box = document.createElement("div");
+  box.className = "player";
+  box.innerHTML = `${(p.poster || p.image) ? `<img class="player__poster" src="${p.poster || p.image}" alt="">` : ""}
+    <button class="player__play" type="button" aria-label="Play ${p.title} walkthrough" data-cursor-view>
+      <span class="player__pill">
+        <span class="player__icon"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
+        <span class="player__label">Play walkthrough<small>${p.dur}</small></span>
+      </span>
+    </button>`;
+  media.appendChild(box);
+  box.querySelector(".player__play").addEventListener("click", () => {
+    const v = document.createElement("video");
+    v.src = p.video; v.controls = true; v.loop = true; v.playsInline = true; v.autoplay = true; v.preload = "auto";
+    v.setAttribute("aria-label", `${p.title} interface walkthrough`);
+    if (p.poster || p.image) v.poster = p.poster || p.image;
+    box.replaceChildren(v);
+    v.play().catch(() => {});
+  });
+}
+
+/* ----- Key screens gallery ----- */
+const shotsEl = document.getElementById("case-shots");
+function renderShots(p) {
+  if (!p.shots || !p.shots.length) { shotsEl.hidden = true; shotsEl.innerHTML = ""; return; }
+  shotsEl.hidden = false;
+  shotsEl.innerHTML = `<div class="shots__head"><h3>Key screens</h3><span>${p.shots.length} screens · tap to zoom</span></div>
+    <ul class="shots" data-n="${p.shots.length}">${p.shots.map((s, i) => `
+      <li><button class="shot" type="button" data-i="${i}" aria-label="Open screen ${i + 1} of ${p.shots.length}: ${s.cap}">
+        <span class="shot__img"><img src="${s.src}" alt="" loading="lazy" decoding="async"></span>
+        <span class="shot__cap">${s.cap}</span>
+      </button></li>`).join("")}</ul>`;
+}
+shotsEl.addEventListener("click", (e) => {
+  const b = e.target.closest(".shot");
+  if (b) openLightbox(activeCase, +b.dataset.i, b);
+});
+
+/* ----- Lightbox ----- */
+const lb = document.getElementById("lightbox");
+const lbImg = lb.querySelector(".lightbox__img");
+const lbCap = lb.querySelector(".lightbox__cap");
+const lbCount = lb.querySelector(".lightbox__count");
+let lbProject = -1, lbIdx = 0, lbOpener = null;
+function showShot(i) {
+  const list = PROJECTS[lbProject].shots;
+  lbIdx = (i + list.length) % list.length;
+  lbImg.src = list[lbIdx].src;
+  lbImg.alt = list[lbIdx].cap;
+  lbCap.textContent = list[lbIdx].cap;
+  lbCount.textContent = `${lbIdx + 1} / ${list.length}`;
+  [lbIdx + 1, lbIdx - 1].forEach((j) => { new Image().src = list[(j + list.length) % list.length].src; });
+}
+function openLightbox(pi, i, opener) {
+  lbProject = pi; lbOpener = opener;
+  lb.hidden = false;
+  showShot(i);
+  lb.querySelector(".lightbox__close").focus({ preventScroll: true });
+}
+function closeLightbox() {
+  lb.hidden = true; lbProject = -1;
+  lbImg.removeAttribute("src");
+  if (lbOpener) lbOpener.focus({ preventScroll: true });
+}
+lb.querySelector(".lightbox__close").addEventListener("click", closeLightbox);
+lb.querySelector(".lightbox__prev").addEventListener("click", () => showShot(lbIdx - 1));
+lb.querySelector(".lightbox__next").addEventListener("click", () => showShot(lbIdx + 1));
+lb.querySelector(".lightbox__stage").addEventListener("click", (e) => { if (e.target === e.currentTarget) closeLightbox(); });
+(function swipe() {
+  const stage = lb.querySelector(".lightbox__stage");
+  let x0 = null;
+  const down = new Set();
+  stage.addEventListener("pointerdown", (e) => { down.add(e.pointerId); x0 = down.size === 1 ? e.clientX : null; });
+  stage.addEventListener("pointerup", (e) => {
+    down.delete(e.pointerId);
+    if (x0 === null) return;
+    const dx = e.clientX - x0; x0 = null;
+    if (Math.abs(dx) > 50) showShot(lbIdx + (dx < 0 ? 1 : -1));
+  });
+  stage.addEventListener("pointercancel", (e) => { down.delete(e.pointerId); x0 = null; });
+})();
+
+function trapTab(e, container) {
+  const f = [...container.querySelectorAll("button, a[href]")].filter((el) => !el.disabled && el.offsetParent !== null);
+  if (!f.length) return;
+  const first = f[0], last = f[f.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+}
+
 function openCase(idx, { focus = true } = {}) {
   const p = PROJECTS[idx];
   activeCase = idx;
@@ -160,14 +281,8 @@ function openCase(idx, { focus = true } = {}) {
   document.getElementById("case-scope").textContent = p.scope;
   document.getElementById("case-tags").innerHTML = p.tags.map((t) => `<li>${t}</li>`).join("");
 
-  const media = document.getElementById("case-media");
-  media.innerHTML = "";
-  const v = document.createElement("video");
-  v.src = p.video; v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = true;
-  v.setAttribute("aria-label", `${p.title} interface walkthrough`);
-  if (p.image) v.poster = p.image;
-  media.appendChild(v);
-  v.play().catch(() => {});
+  renderPlayer(p);
+  renderShots(p);
 
   document.getElementById("case-body").innerHTML = Object.entries(p.sections)
     .map(([h, body]) => `<section class="case__section"><h3>${h}</h3><p>${body}</p></section>`).join("");
@@ -196,14 +311,16 @@ document.getElementById("case-next").addEventListener("click", () => {
   setTimeout(() => openCase(n, { focus: false }), 620);
 });
 document.addEventListener("keydown", (e) => {
+  if (lbProject !== -1) {
+    if (e.key === "Escape") closeLightbox();
+    else if (e.key === "ArrowRight") showShot(lbIdx + 1);
+    else if (e.key === "ArrowLeft") showShot(lbIdx - 1);
+    else if (e.key === "Tab") trapTab(e, lb);
+    return;
+  }
   if (activeCase === -1) return;
   if (e.key === "Escape") { closeCase(); return; }
-  if (e.key !== "Tab") return;
-  const f = [...caseEl.querySelectorAll("button, a[href]")].filter((el) => !el.disabled);
-  if (!f.length) return;
-  const first = f[0], last = f[f.length - 1];
-  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  if (e.key === "Tab") trapTab(e, caseEl);
 });
 
 /* ============ Scroll reveals + stat counters ============ */
