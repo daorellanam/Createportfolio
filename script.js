@@ -42,7 +42,7 @@ const PROJECTS = [
       { src: "assets/shots/marketplace-vehiculos-1.jpg", cap: "Search by vehicle type, year, fuel and dealership, with multi-select options" },
       { src: "assets/shots/marketplace-vehiculos-2.jpg", cap: "Brand shortcuts and the most searched vehicles" },
       { src: "assets/shots/marketplace-vehiculos-3.jpg", cap: "Vehicle detail: price and an instant payment calculator" },
-      { src: "assets/shots/marketplace-vehiculos-4.jpg", cap: "Specifications and dealership location" }
+      { src: "assets/shots/marketplace-vehiculos-4.jpg", cap: "Specifications and dealership details, with a button to schedule an appointment" }
     ],
     sections: {
       Overview: "The Vehicle Marketplace is a visual and interactive experience designed within gtc.com.gt to allow users to fully explore the vehicle purchasing journey — from initial browsing to quotation and immediate prequalification. The platform supports both exploratory users with no purchase intent and users ready to select a vehicle and start a financial process. The solution prioritizes clarity, personalization, and guided decision-making across the entire experience.",
@@ -61,10 +61,10 @@ const PROJECTS = [
     dur: "0:25",
     shots: [
       { src: "assets/shots/vivienda-gtc-1.jpg", cap: "Landing: a search-led hero to find a property" },
-      { src: "assets/shots/vivienda-gtc-2.jpg", cap: "Search filters: location, property type and monthly payment" },
+      { src: "assets/shots/vivienda-gtc-2.jpg", cap: "Search filters: department, municipality, zone, property type and monthly payment" },
       { src: "assets/shots/vivienda-gtc-3.jpg", cap: "Results: property cards with price, location and key specs" },
       { src: "assets/shots/vivienda-gtc-4.jpg", cap: "Project detail: floor plans by unit" },
-      { src: "assets/shots/vivienda-gtc-5.jpg", cap: "Mortgage calculator: estimated monthly payment to start prequalification" }
+      { src: "assets/shots/vivienda-gtc-5.jpg", cap: "Mortgage calculator: credit type, currency, income and term, with an estimated payment panel" }
     ],
     sections: {
       Overview: "Vivienda GTC is a real estate landing page designed to centralize over 280 housing projects across Guatemala, offering users a fast, accessible, and personalized browsing experience. The platform connects qualified prospects directly with developers while enabling 100% digital mortgage prequalification through Banco G&T Continental. The solution aims to simplify property discovery and accelerate access to financing opportunities in a single digital experience.",
@@ -200,6 +200,7 @@ function renderPlayer(p) {
     v.setAttribute("aria-label", `${p.title} interface walkthrough`);
     if (p.poster || p.image) v.poster = p.poster || p.image;
     box.replaceChildren(v);
+    v.focus({ preventScroll: true });
     v.play().catch(() => {});
   });
 }
@@ -210,7 +211,7 @@ function renderShots(p) {
   if (!p.shots || !p.shots.length) { shotsEl.hidden = true; shotsEl.innerHTML = ""; return; }
   shotsEl.hidden = false;
   shotsEl.innerHTML = `<div class="shots__head"><h3>Key screens</h3><span>${p.shots.length} screens · tap to zoom</span></div>
-    <ul class="shots" data-n="${p.shots.length}">${p.shots.map((s, i) => `
+    <ul class="shots" role="list" data-n="${p.shots.length}">${p.shots.map((s, i) => `
       <li><button class="shot" type="button" data-i="${i}" aria-label="Open screen ${i + 1} of ${p.shots.length}: ${s.cap}">
         <span class="shot__img"><img src="${s.src}" alt="" loading="lazy" decoding="async"></span>
         <span class="shot__cap">${s.cap}</span>
