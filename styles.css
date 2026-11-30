@@ -425,7 +425,7 @@ body.case-open:has(.lightbox:not([hidden])) { overflow: hidden; }
 /* Responsive */
 @media (max-width: 960px) {
   .nav__clock { display: none; }
-  .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 130px; }
+  .hero { grid-template-columns: 1fr; min-height: auto; padding-top: calc(130px + env(safe-area-inset-top, 0px)); }
   .board { justify-self: start; opacity: 1; transform: rotate(0); animation: none !important; }
   .filters { border-radius: 28px; }
   .panel, .duo, .duo--exp, .contact__grid { grid-template-columns: 1fr; }
@@ -461,3 +461,6 @@ body.case-open:has(.lightbox:not([hidden])) { overflow: hidden; }
   .cursor { display: none; }
   *, *::before, *::after { transition-duration: .01ms !important; }
 }
+
+/* anchored sections must clear the taller nav on notched phones */
+.about, .work, .contact { scroll-margin-top: env(safe-area-inset-top, 0px); }
