@@ -177,7 +177,7 @@ document.getElementById("filters").addEventListener("click", (e) => {
 /* ============ Case overlay ============ */
 const caseEl = document.getElementById("case");
 const caseScroll = caseEl.querySelector(".case__scroll");
-let activeCase = -1, lastFocus = null;
+let activeCase = -1, lastFocus = null, readyTimer = null, hideTimer = null, nextTimer = null;
 
 /* ----- Walkthrough player: poster + play button (no autoplay, nothing heavy loads until asked) ----- */
 function renderPlayer(p) {
@@ -275,6 +275,7 @@ function trapTab(e, container) {
 }
 
 function openCase(idx, { focus = true } = {}) {
+  clearTimeout(hideTimer); clearTimeout(nextTimer);
   const p = PROJECTS[idx];
   activeCase = idx;
   document.getElementById("case-ref").textContent = `${String(idx + 1).padStart(2, "0")} / ${String(PROJECTS.length).padStart(2, "0")} — ${p.ref}`;
@@ -294,15 +295,23 @@ function openCase(idx, { focus = true } = {}) {
   caseEl.hidden = false;
   requestAnimationFrame(() => requestAnimationFrame(() => caseEl.classList.add("is-open")));
   document.body.classList.add("case-open");
+  document.documentElement.classList.add("case-open");
+  /* once the overlay has finished sliding in, hide the page behind it so nothing of it can show through gaps */
+  clearTimeout(readyTimer);
+  readyTimer = setTimeout(() => document.body.classList.add("case-ready"), 650);
   caseScroll.scrollTop = 0;
   if (focus) lastFocus = document.activeElement;
   document.getElementById("case-close").focus({ preventScroll: true });
 }
 function closeCase() {
+  clearTimeout(readyTimer); clearTimeout(nextTimer);
+  document.body.classList.remove("case-ready");
+  document.documentElement.classList.remove("case-open");
   caseEl.classList.remove("is-open");
   document.body.classList.remove("case-open");
   const media = document.getElementById("case-media");
-  setTimeout(() => { caseEl.hidden = true; media.innerHTML = ""; }, 650);
+  clearTimeout(hideTimer);
+  hideTimer = setTimeout(() => { if (activeCase === -1) { caseEl.hidden = true; media.innerHTML = ""; } }, 650);
   if (lastFocus) lastFocus.focus({ preventScroll: true });
   activeCase = -1;
 }
@@ -310,8 +319,11 @@ cards.addEventListener("click", (e) => { const b = e.target.closest(".pcard__btn
 document.getElementById("case-close").addEventListener("click", closeCase);
 document.getElementById("case-next").addEventListener("click", () => {
   const n = (activeCase + 1) % PROJECTS.length;
+  clearTimeout(readyTimer);
+  document.body.classList.remove("case-ready");
   caseEl.classList.remove("is-open");
-  setTimeout(() => openCase(n, { focus: false }), 620);
+  clearTimeout(nextTimer);
+  nextTimer = setTimeout(() => openCase(n, { focus: false }), 620);
 });
 document.addEventListener("keydown", (e) => {
   if (lbProject !== -1) {
