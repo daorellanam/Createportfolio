@@ -13,145 +13,200 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <div class="cursor" aria-hidden="true"><span class="cursor__label">View</span></div>
+  <div class="glow glow--a" aria-hidden="true"></div>
+  <div class="glow glow--b" aria-hidden="true"></div>
 
-  <!-- Custom cursor (desktop only) -->
-  <div class="cursor" aria-hidden="true">
-    <span class="cursor__label">View</span>
-  </div>
-
-  <!-- ============ NAV ============ -->
   <header class="nav">
-    <a class="nav__brand" href="#top" data-cursor>MoW<sup class="nav__sup">GT</sup></a>
+    <a class="nav__brand" href="#top" data-cursor><span class="nav__mark">M</span>MoW<sup class="nav__sup">GT</sup></a>
     <div class="nav__clock" aria-hidden="true">
       <span class="nav__clock-label">GUA</span>
       <span class="nav__clock-time" id="clock">--:--:--</span>
       <span class="nav__clock-label">GMT−6</span>
     </div>
     <nav class="nav__links" aria-label="Main">
-      <a class="flip-link" href="#work" data-cursor><span class="flip-link__inner"><span>Work</span><span aria-hidden="true">Work</span></span></a>
       <a class="flip-link" href="#about" data-cursor><span class="flip-link__inner"><span>About</span><span aria-hidden="true">About</span></span></a>
-      <a class="nav__cta" href="#contact" data-magnetic data-cursor>Contact</a>
+      <a class="flip-link" href="#work" data-cursor><span class="flip-link__inner"><span>Work</span><span aria-hidden="true">Work</span></span></a>
+      <a class="flip-link" href="#expertise" data-cursor><span class="flip-link__inner"><span>Expertise</span><span aria-hidden="true">Expertise</span></span></a>
+      <a class="nav__cta" href="#contact" data-magnetic data-cursor><span class="cta-long">Get in touch</span><span class="cta-short">Contact</span></a>
     </nav>
   </header>
 
   <main id="top">
-
-    <!-- ============ HERO ============ -->
+    <!-- HERO -->
     <section class="hero">
-      <div class="hero__status reveal-load" style="--d:.1s">
-        <span class="hero__dot" aria-hidden="true"></span>
-        <span class="hero__status-text">Available for work</span>
-      </div>
-
-      <h1 class="hero__title">
-        <span class="line"><span class="line__inner reveal-line" style="--d:.25s">Complex</span></span>
-        <span class="line"><span class="line__inner reveal-line" style="--d:.37s">decisions,</span></span>
-        <span class="line"><span class="line__inner reveal-line line__accent" style="--d:.49s">made simple.</span></span>
-      </h1>
-
-      <div class="hero__row">
-        <div class="hero__meta reveal-load" style="--d:.7s">
-          <div class="flap" aria-label="Roles: Product Designer, UX UI Designer, Web Designer">
-            <span class="flap__viewport">
-              <span class="flap__item is-current">Product Designer</span>
-            </span>
-          </div>
-          <p class="hero__coords">Guatemala City — 14.62°N, 90.52°W</p>
+      <div class="hero__text">
+        <div class="pill reveal-load" style="--d:.1s"><span class="pill__dot"></span>Available for work</div>
+        <h1 class="hero__title">
+          <span class="line"><span class="line__inner reveal-line" style="--d:.25s">Complex</span></span>
+          <span class="line"><span class="line__inner reveal-line" style="--d:.37s">decisions,</span></span>
+          <span class="line"><span class="line__inner reveal-line line__accent" style="--d:.49s">made simple.</span></span>
+        </h1>
+        <div class="flap reveal-load" style="--d:.7s" aria-label="Roles: Product Designer, UX UI Designer, Web Designer">
+          <span class="flap__viewport"><span class="flap__item is-current">Product Designer</span></span>
         </div>
-        <div class="hero__copy reveal-load" style="--d:.8s">
-          <p class="hero__lede">I design digital experiences that simplify complex decisions and turn business goals into clear, usable products.</p>
-          <p class="hero__sub">Based in Guatemala, I work closely with product, engineering, and business teams to create intuitive interfaces focused on usability, conversion, and growth.</p>
+        <p class="hero__lede reveal-load" style="--d:.8s">I design digital experiences that simplify complex decisions and turn business goals into clear, usable products.</p>
+        <p class="hero__sub reveal-load" style="--d:.85s">Based in Guatemala, I work closely with product, engineering, and business teams to create intuitive interfaces focused on usability, conversion, and growth.</p>
+        <div class="hero__actions reveal-load" style="--d:.95s">
+          <a class="btn btn--light" href="#work" data-magnetic data-cursor>View my work
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn--cv" href="assets/Diego-Orellana-CV.pdf" download="Diego-Orellana-CV.pdf" data-magnetic data-cursor><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v8m0 0L4.5 6.5M8 10l3.5-3.5M3 13h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Download CV</a>
         </div>
       </div>
+
+      <aside class="board reveal-load" style="--d:.6s" aria-hidden="true">
+        <div class="board__head"><span>Rate board</span><span class="board__live"><i></i>Live</span></div>
+        <div class="board__big"><span id="clock-board">--:--</span><small>GMT−6</small></div>
+        <div class="board__city">Guatemala City — 14.62°N, 90.52°W</div>
+        <ul class="board__rows">
+          <li><span>USD <em>⇄</em> GTQ</span><b>Fintech</b></li>
+          <li><span>280+ projects</span><b>Real estate</b></li>
+          <li><span>Quote → prequal</span><b>Marketplace</b></li>
+        </ul>
+        <div class="board__foot">4+ years · conversion-driven design</div>
+      </aside>
     </section>
 
-    <!-- ============ TICKER ============ -->
-    <div class="ticker reveal-load" style="--d:1s" aria-hidden="true">
+    <!-- TICKER -->
+    <div class="ticker" aria-hidden="true">
       <div class="ticker__track">
-        <!-- duplicated by JS for seamless loop -->
         <span class="ticker__group">
-          <span>USD <em>⇄</em> GTQ</span><i>·</i>
-          <span>Fintech</span><i>·</i>
-          <span>Real estate</span><i>·</i>
-          <span>Marketplaces</span><i>·</i>
-          <span class="ticker__hot">Available for work</span><i>·</i>
-          <span>4+ years</span><i>·</i>
-          <span>Guatemala City, GMT−6</span><i>·</i>
-          <span>Conversion-driven design</span><i>·</i>
+          <span>USD <em>⇄</em> GTQ</span><i>·</i><span>Fintech</span><i>·</i><span>Real estate</span><i>·</i><span>Marketplaces</span><i>·</i>
+          <span class="ticker__hot">Available for work</span><i>·</i><span>4+ years</span><i>·</i><span>Guatemala City, GMT−6</span><i>·</i><span>Conversion-driven design</span><i>·</i>
         </span>
       </div>
     </div>
 
-    <!-- ============ WORK ============ -->
-    <section class="work" id="work">
-      <div class="section-head reveal">
-        <span class="section-head__label">Index</span>
-        <h2 class="section-head__title">Selected work</h2>
-        <span class="section-head__count">2025—2026 · 4 cases</span>
-      </div>
-
-      <ul class="ledger" id="ledger"><!-- rows injected by JS --></ul>
-    </section>
-
-    <!-- ============ ABOUT ============ -->
+    <!-- ABOUT -->
     <section class="about" id="about">
-      <div class="section-head reveal">
-        <span class="section-head__label">Profile</span>
-        <h2 class="section-head__title">About</h2>
-        <span class="section-head__count">Diego Orellana</span>
+      <div class="head reveal">
+        <span class="eyebrow">About me</span>
+        <h2 class="head__title">Designing for clarity, <em>measured in results.</em></h2>
+        <span class="head__rule"></span>
       </div>
 
-      <div class="about__grid">
-        <div class="about__text reveal">
-          <p class="about__para about__para--lead">I'm a UX/UI and product designer with a background in communication and design, focused on building conversion‑driven interfaces for fintech, real estate, and digital marketplaces. My work centers on clarity, usability, and scalable design systems that help users move confidently from exploration to action.</p>
-          <p class="about__para">I collaborate closely with product and engineering teams to design solutions that balance user needs, technical feasibility, and business impact — whether it's a vehicle marketplace, a digital mortgage flow, or a data‑driven platform.</p>
-          <p class="about__para">I believe good design should feel intuitive, reduce friction, and deliver measurable results.</p>
+      <div class="panel reveal">
+        <div class="panel__text">
+          <p class="lead">I'm a UX/UI and product designer with a background in communication and design, focused on building <mark>conversion‑driven interfaces</mark> for fintech, real estate, and digital marketplaces. My work centers on clarity, usability, and scalable design systems that help users move confidently from exploration to action.</p>
+          <p>I collaborate closely with product and engineering teams to design solutions that balance user needs, technical feasibility, and business impact — whether it's a vehicle marketplace, a digital mortgage flow, or a data‑driven platform.</p>
+          <p>I believe good design should feel intuitive, reduce friction, and deliver measurable results.</p>
+          <a class="btn btn--emerald btn--cv-about" href="assets/Diego-Orellana-CV.pdf" download="Diego-Orellana-CV.pdf" data-cursor><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v8m0 0L4.5 6.5M8 10l3.5-3.5M3 13h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Download CV</a>
         </div>
-        <dl class="facts reveal">
-          <div class="facts__row"><dt>Experience</dt><dd>4+ years</dd></div>
-          <div class="facts__row"><dt>Specialization</dt><dd>Product &amp; UX design</dd></div>
-          <div class="facts__row"><dt>Tools</dt><dd>Figma · Claude · Miro</dd></div>
-          <div class="facts__row"><dt>Education</dt><dd>B.A. Communication &amp; Design, Cum Laude</dd></div>
-          <div class="facts__row"><dt>Location</dt><dd>Guatemala City</dd></div>
-        </dl>
+        <div class="stats">
+          <div class="stat"><strong data-count="4" data-suffix="+">4+</strong><span>Years experience</span></div>
+          <div class="stat"><strong data-count="4">4</strong><span>Case studies</span></div>
+          <div class="stat"><strong data-count="280" data-suffix="+">280+</strong><span>Projects centralized</span></div>
+          <div class="stat"><strong data-count="100" data-suffix="%">100%</strong><span>Digital prequalification</span></div>
+        </div>
+      </div>
+
+      <div class="duo">
+        <div class="card reveal">
+          <h3 class="card__title"><span class="ico">◐</span>Profile</h3>
+          <dl class="facts">
+            <div class="facts__row"><dt>Specialization</dt><dd>Product &amp; UX design</dd></div>
+            <div class="facts__row"><dt>Tools</dt><dd class="tools"><span class="tool" title="Figma" role="img" aria-label="Figma"><svg viewBox="0 0 38 57" width="18" height="26" aria-hidden="true"><path d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z" fill="#1abcfe"/><path d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z" fill="#0acf83"/><path d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z" fill="#ff7262"/><path d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z" fill="#f24e1e"/><path d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z" fill="#a259ff"/></svg></span><span class="tool" title="Claude" role="img" aria-label="Claude"><svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><g stroke="#D97757" stroke-width="3.2" stroke-linecap="round"><path d="M16 3v26"/><path d="M3 16h26"/><path d="M6.8 6.8l18.4 18.4"/><path d="M25.2 6.8L6.8 25.2"/><path d="M9.5 4.5l13 23" stroke-width="2.6"/><path d="M22.5 4.5l-13 23" stroke-width="2.6"/><path d="M4.5 9.5l23 13" stroke-width="2.6"/><path d="M4.5 22.5l23-13" stroke-width="2.6"/></g></svg></span><span class="tool" title="Miro" role="img" aria-label="Miro"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#FFD02F"/><path d="M7 23L11 8l5 11 5-15 4 19" fill="none" stroke="#050038" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></dd></div>
+            <div class="facts__row"><dt>Education</dt><dd>B.A. Communication &amp; Design, Cum Laude</dd></div>
+            <div class="facts__row"><dt>Languages</dt><dd>Spanish (native) · English (advanced)</dd></div>
+            <div class="facts__row"><dt>Location</dt><dd>Guatemala City</dd></div>
+          </dl>
+        </div>
+        <div class="card reveal" id="expertise">
+          <h3 class="card__title"><span class="ico">✦</span>Expertise</h3>
+          <p class="card__sub">Beyond the screens — the thinking behind them.</p>
+          <ul class="chips">
+            <li>Product Design</li><li>Product Strategy</li><li>UX Strategy</li><li>UX Research</li><li>Usability Testing</li><li>UX Writing</li><li>UI Design</li><li>Design Systems</li><li>Prototyping</li><li>User Flows</li><li>Problem Solving</li><li>Stakeholder Management</li><li>Team Leadership</li><li>Fintech</li><li>Real Estate</li><li>Marketplaces</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="duo duo--exp">
+        <div class="card reveal">
+          <h3 class="card__title"><span class="ico">✎</span>Education</h3>
+          <ol class="tl">
+            <li><div class="tl__top"><strong>B.A. Communication &amp; Design</strong><span class="tl__date">2019 – 2022</span></div><span class="tl__co">Universidad Galileo · Cum Laude</span></li>
+            <li><div class="tl__top"><strong>UX-PM, Levels 1, 2 and 3</strong><span class="tl__date">Mar – Jul 2025</span></div><span class="tl__co">Course</span></li>
+          </ol>
+          <a class="btn btn--emerald btn--cv-about" href="assets/Diego-Orellana-CV.pdf" download="Diego-Orellana-CV.pdf" data-cursor><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v8m0 0L4.5 6.5M8 10l3.5-3.5M3 13h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Download full CV</a>
+        </div>
       </div>
     </section>
 
-    <!-- ============ CONTACT ============ -->
-    <section class="contact" id="contact">
-      <div class="contact__inner">
-        <span class="contact__label reveal">Contact</span>
-        <h2 class="contact__title">
-          <span class="line"><span class="line__inner reveal-scroll-line">Let's work</span></span>
-          <span class="line"><span class="line__inner reveal-scroll-line contact__title-accent" style="--d:.12s">together.</span></span>
-        </h2>
-        <p class="contact__copy reveal">Open to full-time roles, freelance projects, and design consultancy. I typically respond within 24 hours.</p>
-        <div class="contact__actions reveal">
-          <a class="contact__email" href="mailto:daorellanamgt@gmail.com" data-magnetic data-cursor>
-            daorellanamgt@gmail.com
-            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 13L13 3M13 3H5M13 3v8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-          <a class="flip-link contact__linkedin" href="https://linkedin.com/in/daorellanamgt" target="_blank" rel="noopener noreferrer" data-cursor>
-            <span class="flip-link__inner"><span>LinkedIn ↗</span><span aria-hidden="true">LinkedIn ↗</span></span>
-          </a>
-        </div>
+    <!-- WORK -->
+    <section class="work" id="work">
+      <div class="head head--center reveal">
+        <span class="eyebrow">Selected work</span>
+        <h2 class="head__title">Featured <em>projects</em></h2>
+        <span class="head__rule"></span>
       </div>
+
+      <div class="filters reveal" role="group" aria-label="Filter projects" id="filters">
+        <button class="filter is-active" aria-pressed="true" data-filter="all" data-cursor>All <span class="count">4</span></button>
+        <button class="filter" aria-pressed="false" data-filter="fintech" data-cursor>Fintech <span class="count">2</span></button>
+        <button class="filter" aria-pressed="false" data-filter="realestate" data-cursor>Real estate <span class="count">1</span></button>
+        <button class="filter" aria-pressed="false" data-filter="gov" data-cursor>Operations <span class="count">1</span></button>
+      </div>
+
+      <ul class="cards" id="cards"><!-- injected by JS --></ul>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+      <div class="head head--center reveal">
+        <span class="eyebrow">Let's connect</span>
+        <h2 class="head__title head__title--xl">Let's work <em>together.</em></h2>
+        <span class="head__rule"></span>
+        <p class="contact__copy">Open to full-time roles, freelance projects, and design consultancy. I typically respond within 24 hours.</p>
+      </div>
+
+      <div class="contact__grid">
+        <div class="contact__info">
+          <a class="info reveal" href="mailto:daorellanamgt@gmail.com" data-cursor>
+            <span class="info__ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="M4 7.5l8 6 8-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span><strong>Email</strong><small>daorellanamgt@gmail.com</small></span>
+          </a>
+          <div class="info reveal">
+            <span class="info__ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.5" stroke="currentColor" stroke-width="1.7"/></svg></span>
+            <span><strong>Location</strong><small>Guatemala City · GMT−6</small></span>
+          </div>
+          <a class="info reveal" href="https://linkedin.com/in/daorellanamgt" target="_blank" rel="noopener noreferrer" data-cursor>
+            <span class="info__ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.95v5.66H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></span>
+            <span><strong>LinkedIn</strong><small>linkedin.com/in/daorellanamgt</small></span>
+          </a>
+          <div class="social reveal">
+            <span class="avail"><i></i>Available for work</span>
+          </div>
+        </div>
+
+        <form class="form reveal" id="form" novalidate>
+          <h3 class="form__title">Send a message</h3>
+          <div class="form__row">
+            <label>Your name<input name="name" type="text" placeholder="Jane Doe" required /></label>
+            <label>Your email<input name="email" type="email" placeholder="jane@company.com" required /></label>
+          </div>
+          <label>Subject<input name="subject" type="text" placeholder="Project inquiry" /></label>
+          <label>Message<textarea name="message" rows="4" placeholder="Tell me about your project…" required></textarea></label>
+          <button class="btn btn--emerald btn--block" type="submit" data-cursor>Start conversation
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 13L13 3M13 3H5M13 3v8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </form>
+      </div>
+
       <footer class="footer">
-        <span>© 2026 MoW</span>
+        <span>© 2026 Diego Orellana · MoW</span>
         <span class="footer__mid" aria-hidden="true">Designed &amp; built in Guatemala</span>
         <span class="footer__time" aria-hidden="true">Local time <span id="clock-footer">--:--</span> GMT−6</span>
       </footer>
     </section>
   </main>
 
-  <!-- ============ CASE OVERLAY ============ -->
+  <!-- CASE OVERLAY -->
   <div class="case" id="case" role="dialog" aria-modal="true" aria-labelledby="case-title" hidden>
     <div class="case__scroll">
       <div class="case__bar">
-        <span class="case__ref" id="case-ref">01 / 04</span>
-        <button class="case__close" id="case-close" data-cursor aria-label="Close case study">
-          Close <span class="case__close-x" aria-hidden="true">✕</span>
-        </button>
+        <span class="case__ref" id="case-ref"></span>
+        <button class="case__close" id="case-close" data-cursor aria-label="Close case study">Close <span aria-hidden="true">✕</span></button>
       </div>
       <div class="case__head">
         <h2 class="case__title" id="case-title"></h2>
@@ -170,11 +225,6 @@
         <svg width="22" height="22" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
     </div>
-  </div>
-
-  <!-- Floating media preview for ledger rows -->
-  <div class="preview" id="preview" aria-hidden="true">
-    <div class="preview__media" id="preview-media"></div>
   </div>
 
   <script src="script.js"></script>
