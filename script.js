@@ -143,13 +143,13 @@ PROJECTS.forEach((p, idx) => {
   li.dataset.cat = p.cat;
   li.style.setProperty("--d", `${idx * 0.08}s`);
   li.innerHTML = `
-    <button class="pcard__btn" data-project="${idx}" data-cursor-view aria-haspopup="dialog">
+    <button class="pcard__btn" data-project="${idx}" data-cursor-view aria-haspopup="dialog" aria-label="${p.title}, ${p.catLabel}, ${p.year}. ${p.short || p.sub}">
       <div class="pcard__media">
-        <div class="pcard__art">
+        <div class="pcard__art" aria-hidden="true">
           <div class="pcard__badges"><span class="badge">${p.catLabel}</span><span class="badge">${p.year}</span></div>
           <span class="pcard__refbig">${p.code}</span>
         </div>
-        ${p.image ? `<img src="${p.image}" alt="${p.title}" loading="lazy" onload="this.classList.add('is-loaded')" onerror="this.remove()">` : `<video src="${p.video}#t=0.5" muted playsinline preload="metadata" tabindex="-1" aria-hidden="true" onloadeddata="this.classList.add('is-loaded')" onerror="this.remove()"></video>`}
+        ${p.image ? `<img src="${p.image}" alt="" loading="lazy" onload="this.classList.add('is-loaded')" onerror="this.remove()">` : `<video src="${p.video}#t=0.5" muted playsinline preload="metadata" tabindex="-1" aria-hidden="true" onloadeddata="this.classList.add('is-loaded')" onerror="this.remove()"></video>`}
       </div>
       <div class="pcard__body">
         <div class="pcard__top"><span>${p.ref}</span><span>${p.role}</span></div>
@@ -187,6 +187,8 @@ document.getElementById("filters").addEventListener("click", (e) => {
 const mqPhone = window.matchMedia("(max-width: 640px)");
 const PHONE_LIMIT = 6;
 const moreEl = document.getElementById("cards-more");
+moreEl.innerHTML = '<button type="button" class="more__btn" data-cursor></button>';
+const moreBtn = moreEl.firstElementChild;
 let showAll = false;
 function applyLimit() {
   const visible = [...cards.querySelectorAll(".pcard:not(.is-hidden)")];
@@ -195,7 +197,8 @@ function applyLimit() {
   if (capped && !showAll) visible.slice(PHONE_LIMIT).forEach((c) => c.classList.add("is-over"));
   moreEl.hidden = !capped;
   if (capped) {
-    moreEl.innerHTML = `<button type="button" class="more__btn" aria-expanded="${showAll}" data-cursor>${showAll ? "Show fewer" : `Show all ${visible.length} projects`}</button>`;
+    moreBtn.textContent = showAll ? "Show fewer" : `Show all ${visible.length} projects`;
+    moreBtn.setAttribute("aria-expanded", String(showAll));
   }
 }
 moreEl.addEventListener("click", (e) => {
@@ -204,7 +207,7 @@ moreEl.addEventListener("click", (e) => {
   applyLimit();
   if (!showAll) cards.scrollIntoView({ block: "start", behavior: reducedMotion ? "auto" : "smooth" });
 });
-mqPhone.addEventListener("change", applyLimit);
+mqPhone.addEventListener("change", () => { showAll = false; applyLimit(); });
 applyLimit();
 
 /* ============ Case overlay ============ */
