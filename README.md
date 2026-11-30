@@ -35,3 +35,10 @@ python3 -m http.server 4173
 ```
 
 Live: https://diegorellana-navy.vercel.app
+
+## Deploys
+
+The Vercel project `portfolio` is connected to this repository.
+
+- Every push to a branch or pull request gets a private preview deployment.
+- Merging into `main` publishes to production (https://diegorellana-navy.vercel.app).
