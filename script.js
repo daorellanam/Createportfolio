@@ -16,6 +16,7 @@ const PROJECTS = [
     desc: "A digital interface that automates manual archival processes into integrated workflows — end-to-end management, traceability, and compliance for physical and digital documents.",
     video: "assets/portal-archivo.mp4", image: "assets/portal-archivo.png",
     dur: "0:12",
+    short: "Digital archive with traceable loans.",
     ratio: "1350 / 916",
     shots: [
       { src: "assets/shots/portal-archivo-1.jpg", cap: "Sign-in to the Portal de Archivo" },
@@ -38,6 +39,7 @@ const PROJECTS = [
     desc: "An interactive vehicle marketplace within gtc.com.gt — from browsing the landing page to selecting a vehicle, requesting a quote, and completing an immediate prequalification.",
     video: "assets/marketplace-vehiculos.mp4", image: "assets/marketplace-vehiculos.png",
     dur: "0:29",
+    short: "Browse, get a quote and prequalify in one flow.",
     shots: [
       { src: "assets/shots/marketplace-vehiculos-1.jpg", cap: "Search by vehicle type, year, fuel and dealership, with multi-select options" },
       { src: "assets/shots/marketplace-vehiculos-2.jpg", cap: "Brand shortcuts and the most searched vehicles" },
@@ -59,6 +61,7 @@ const PROJECTS = [
     desc: "A real estate landing that centralizes 280+ projects in Guatemala with a fast, personalized experience and 100% digital mortgage prequalification.",
     video: "assets/vivienda-gtc.mp4", image: "assets/vivienda-gtc.png", poster: "assets/shots/vivienda-gtc-hero.jpg",
     dur: "0:25",
+    short: "280+ projects with digital mortgage prequalification.",
     shots: [
       { src: "assets/shots/vivienda-gtc-1.jpg", cap: "Landing: a search-led hero to find a property" },
       { src: "assets/shots/vivienda-gtc-2.jpg", cap: "Search filters: department, municipality, zone, property type and monthly payment" },
@@ -81,6 +84,7 @@ const PROJECTS = [
     desc: "A dedicated section displaying the real-time USD → GTQ exchange rate, with clear and accessible currency conversion information.",
     video: "assets/tipo-de-cambio.mp4", image: "assets/tipo-de-cambio.png", poster: "assets/shots/tipo-de-cambio-hero.jpg",
     dur: "0:17",
+    short: "Real-time USD to GTQ rate and converter.",
     shots: [
       { src: "assets/shots/tipo-de-cambio-1.jpg", cap: "Entry point: a floating Tipo de Cambio button available across the site" },
       { src: "assets/shots/tipo-de-cambio-2.jpg", cap: "Quick converter: USD to GTQ with buy and sell rates for digital banking and branch" },
@@ -139,24 +143,27 @@ PROJECTS.forEach((p, idx) => {
   li.dataset.cat = p.cat;
   li.style.setProperty("--d", `${idx * 0.08}s`);
   li.innerHTML = `
-    <button class="pcard__btn" data-project="${idx}" data-cursor-view aria-haspopup="dialog">
+    <button class="pcard__btn" data-project="${idx}" data-cursor-view aria-haspopup="dialog" aria-label="${p.title}, ${p.catLabel}, ${p.year}. ${p.short || p.sub}">
       <div class="pcard__media">
-        <div class="pcard__art">
+        <div class="pcard__art" aria-hidden="true">
           <div class="pcard__badges"><span class="badge">${p.catLabel}</span><span class="badge">${p.year}</span></div>
           <span class="pcard__refbig">${p.code}</span>
         </div>
-        ${p.image ? `<img src="${p.image}" alt="${p.title}" loading="lazy" onload="this.classList.add('is-loaded')" onerror="this.remove()">` : `<video src="${p.video}#t=0.5" muted playsinline preload="metadata" tabindex="-1" aria-hidden="true" onloadeddata="this.classList.add('is-loaded')" onerror="this.remove()"></video>`}
+        ${p.image ? `<img src="${p.image}" alt="" loading="lazy" onload="this.classList.add('is-loaded')" onerror="this.remove()">` : `<video src="${p.video}#t=0.5" muted playsinline preload="metadata" tabindex="-1" aria-hidden="true" onloadeddata="this.classList.add('is-loaded')" onerror="this.remove()"></video>`}
       </div>
       <div class="pcard__body">
         <div class="pcard__top"><span>${p.ref}</span><span>${p.role}</span></div>
+        <div class="pcard__meta"><span class="pcard__yr">${p.year}</span><span class="pcard__sector">${p.catLabel}</span></div>
         <h3 class="pcard__title">${p.title}</h3>
         <span class="pcard__sub">${p.sub}</span>
         <p class="pcard__desc">${p.desc}</p>
+        <p class="pcard__short">${p.short || p.sub}</p>
         <ul class="pcard__tags">${p.tags.slice(0, 3).map(t => `<li>${t}</li>`).join("")}</ul>
         <span class="pcard__view">View case study
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </span>
       </div>
+      <svg class="pcard__go" width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>`;
   cards.appendChild(li);
 });
@@ -172,7 +179,36 @@ document.getElementById("filters").addEventListener("click", (e) => {
   document.querySelectorAll(".filter").forEach((b) => { b.classList.toggle("is-active", b === btn); b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
   const f = btn.dataset.filter;
   cards.querySelectorAll(".pcard").forEach((c) => c.classList.toggle("is-hidden", f !== "all" && c.dataset.cat !== f));
+  showAll = false;
+  applyLimit();
 });
+
+/* On phones the list shows the first 6 projects, then a "Show all" button */
+const mqPhone = window.matchMedia("(max-width: 640px)");
+const PHONE_LIMIT = 6;
+const moreEl = document.getElementById("cards-more");
+moreEl.innerHTML = '<button type="button" class="more__btn" data-cursor></button>';
+const moreBtn = moreEl.firstElementChild;
+let showAll = false;
+function applyLimit() {
+  const visible = [...cards.querySelectorAll(".pcard:not(.is-hidden)")];
+  cards.querySelectorAll(".pcard").forEach((c) => c.classList.remove("is-over"));
+  const capped = mqPhone.matches && visible.length > PHONE_LIMIT;
+  if (capped && !showAll) visible.slice(PHONE_LIMIT).forEach((c) => c.classList.add("is-over"));
+  moreEl.hidden = !capped;
+  if (capped) {
+    moreBtn.textContent = showAll ? "Show fewer" : `Show all ${visible.length} projects`;
+    moreBtn.setAttribute("aria-expanded", String(showAll));
+  }
+}
+moreEl.addEventListener("click", (e) => {
+  if (!e.target.closest(".more__btn")) return;
+  showAll = !showAll;
+  applyLimit();
+  if (!showAll) cards.scrollIntoView({ block: "start", behavior: reducedMotion ? "auto" : "smooth" });
+});
+mqPhone.addEventListener("change", () => { showAll = false; applyLimit(); });
+applyLimit();
 
 /* ============ Case overlay ============ */
 const caseEl = document.getElementById("case");
