@@ -16,6 +16,7 @@ const PROJECTS = [
     desc: "A digital interface that automates manual archival processes into integrated workflows — end-to-end management, traceability, and compliance for physical and digital documents.",
     video: "assets/portal-archivo.mp4", image: "assets/portal-archivo.png",
     dur: "0:12",
+    ratio: "1350 / 916",
     shots: [
       { src: "assets/shots/portal-archivo-1.jpg", cap: "Sign-in to the Portal de Archivo" },
       { src: "assets/shots/portal-archivo-2.jpg", cap: "Loan tracking dashboard: pending, overdue and lent requests at a glance" },
@@ -184,6 +185,7 @@ function renderPlayer(p) {
   media.innerHTML = "";
   const box = document.createElement("div");
   box.className = "player";
+  if (p.ratio) box.style.aspectRatio = p.ratio;
   box.innerHTML = `${(p.poster || p.image) ? `<img class="player__poster" src="${p.poster || p.image}" alt="">` : ""}
     <button class="player__play" type="button" aria-label="Play ${p.title} walkthrough" data-cursor-view>
       <span class="player__pill">
