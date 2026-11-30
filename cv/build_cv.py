@@ -36,7 +36,7 @@ def job(title, org, date, bullets):
 left = (head("Skills") + lst(["Product Design", "UX Strategy", "UI Design", "Design Systems", "Prototyping", "User Research", "Usability Testing", "User Flows", "UX Writing", "Product Strategy", "Problem Solving", "Stakeholder Management", "Team Leadership"]) + [Spacer(1, 9)]
       + head("Tools") + lst(["Figma", "Miro", "Claude", "Project management tools"]) + [Spacer(1, 9)]
       + head("Education") + [Paragraph("<b>B.A. Communication &amp; Design</b>", item), Paragraph("Universidad Galileo · 2019 – 2022", small), Paragraph("Cum Laude", small), Spacer(1, 9)]
-      + head("Courses") + [Paragraph("UX-PM, Levels 1, 2 and 3", item), Paragraph("Usuaria · March – July 2025", small), Spacer(1, 9)]
+      + head("Courses") + [Paragraph("UX-PM, Levels 1, 2 and 3", item), Paragraph("Usaria · March – July 2025", small), Spacer(1, 9)]
       + head("Languages") + [Paragraph('Spanish <font size=8 color="#7d867f">· Native</font>', item), Paragraph('English <font size=8 color="#7d867f">· Advanced</font>', item)])
 
 right = (head("Experience")
