@@ -454,6 +454,7 @@ body.case-open:has(.lightbox:not([hidden])) { overflow: hidden; }
   html { scroll-behavior: auto; }
   .reveal-load, .reveal-line, .reveal { animation: none !important; opacity: 1; transform: none; transition: none; }
   .ticker__track, .pill__dot, .board { animation: none !important; }
+  .lightbox { animation: none; }
   .cursor { display: none; }
   *, *::before, *::after { transition-duration: .01ms !important; }
 }
