@@ -28,7 +28,7 @@ const PROJECTS = [
     role: "Lead Designer", scope: "UX UI · Product Design",
     tags: ["UX UI Design", "Web", "Responsive", "Product Design"],
     desc: "An interactive vehicle marketplace within gtc.com.gt — from browsing the landing page to selecting a vehicle, requesting a quote, and completing an immediate prequalification.",
-    video: "assets/marketplace-vehiculos.mp4", image: null,
+    video: "assets/marketplace-vehiculos.mp4", image: "assets/marketplace-vehiculos.png",
     sections: {
       Overview: "The Vehicle Marketplace is a visual and interactive experience designed within gtc.com.gt to allow users to fully explore the vehicle purchasing journey — from initial browsing to quotation and immediate prequalification. The platform supports both exploratory users with no purchase intent and users ready to select a vehicle and start a financial process. The solution prioritizes clarity, personalization, and guided decision-making across the entire experience.",
       Challenge: "Users interested in purchasing a vehicle faced fragmented journeys, limited financial visibility, and unclear paths between exploration and formal acquisition. There was a need to validate whether users could confidently move from browsing to prequalification without friction, confusion, or easy abandonment. Additionally, the marketplace needed to support multiple user intents — casual exploration, comparison, financial simulation, and formal acquisition — within a single coherent experience.",
