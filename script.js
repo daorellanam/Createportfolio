@@ -1,23 +1,20 @@
-/* Diego Orellana — Portfolio
-   Micro-interactions: split-flap, ticker, ledger previews,
-   case overlays, custom cursor, magnetic buttons, reveals. */
+/* Diego Orellana — Portfolio · "Dark rate board"
+   Reusa la lógica del sitio actual y añade: filtros, contador de stats,
+   tarjetas de proyecto, formulario vía mailto. */
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+const EMAIL = "daorellanamgt@gmail.com";
 
-/* ============ Data (from the live case studies) ============ */
+/* ============ Data (de los case studies publicados) ============ */
 const PROJECTS = [
   {
-    id: "portal-archivo",
-    ref: "AR-2026-01",
-    title: "Portal Archivo",
-    year: "2026",
-    role: "Lead Designer",
-    scope: "UX UI · Product Design",
+    id: "portal-archivo", ref: "AR-2026-01", code: "AR", cat: "gov", catLabel: "Operations",
+    title: "Portal Archivo", sub: "Document management platform", year: "2026",
+    role: "Lead Designer", scope: "UX UI · Product Design",
     tags: ["UX Research", "Web", "Responsive", "Product Design"],
     desc: "A digital interface that automates manual archival processes into integrated workflows — end-to-end management, traceability, and compliance for physical and digital documents.",
-    video: "assets/portal-archivo.mp4",
-    image: "assets/portal-archivo.png",
+    video: "assets/portal-archivo.mp4", image: "assets/portal-archivo.png",
     sections: {
       Overview: "Portal Archivo is a digital document management platform designed to transform manual archival processes into a centralized, traceable, and fully digital workflow. The product enables end-to-end management of document storage, loans, returns, and access control for both physical and digital files, ensuring operational efficiency and regulatory compliance. The platform guides users through each step of the document lifecycle, reducing friction while maintaining strict control over sensitive information.",
       Challenge: "Document management processes were fragmented and heavily dependent on manual steps, creating inefficiencies, limited traceability, and high operational risk. The lack of a unified system made it difficult to manage document storage, track physical movements, and control access across different user roles. Additionally, users with low system experience needed an intuitive solution that could guide them through complex workflows without increasing training overhead.",
@@ -26,16 +23,12 @@ const PROJECTS = [
     }
   },
   {
-    id: "marketplace-vehiculos",
-    ref: "MV-2025-02",
-    title: "Marketplace de Vehículos",
-    year: "2025",
-    role: "Lead Designer",
-    scope: "UX UI · Product Design",
+    id: "marketplace-vehiculos", ref: "MV-2025-02", code: "MV", cat: "fintech", catLabel: "Fintech",
+    title: "Marketplace de Vehículos", sub: "Vehicle marketplace · prequalification", year: "2025",
+    role: "Lead Designer", scope: "UX UI · Product Design",
     tags: ["UX UI Design", "Web", "Responsive", "Product Design"],
     desc: "An interactive vehicle marketplace within gtc.com.gt — from browsing the landing page to selecting a vehicle, requesting a quote, and completing an immediate prequalification.",
-    video: "assets/marketplace-vehiculos.mp4",
-    image: null,
+    video: "assets/marketplace-vehiculos.mp4", image: null,
     sections: {
       Overview: "The Vehicle Marketplace is a visual and interactive experience designed within gtc.com.gt to allow users to fully explore the vehicle purchasing journey — from initial browsing to quotation and immediate prequalification. The platform supports both exploratory users with no purchase intent and users ready to select a vehicle and start a financial process. The solution prioritizes clarity, personalization, and guided decision-making across the entire experience.",
       Challenge: "Users interested in purchasing a vehicle faced fragmented journeys, limited financial visibility, and unclear paths between exploration and formal acquisition. There was a need to validate whether users could confidently move from browsing to prequalification without friction, confusion, or easy abandonment. Additionally, the marketplace needed to support multiple user intents — casual exploration, comparison, financial simulation, and formal acquisition — within a single coherent experience.",
@@ -44,16 +37,12 @@ const PROJECTS = [
     }
   },
   {
-    id: "vivienda-gtc",
-    ref: "VG-2025-03",
-    title: "Vivienda GTC",
-    year: "2025",
-    role: "Lead Designer",
-    scope: "UX UI · Product Design",
+    id: "vivienda-gtc", ref: "VG-2025-03", code: "VG", cat: "realestate", catLabel: "Real estate",
+    title: "Vivienda GTC", sub: "Real estate · digital mortgage", year: "2025",
+    role: "Lead Designer", scope: "UX UI · Product Design",
     tags: ["UX UI Design", "Web", "Responsive", "Product Design"],
     desc: "A real estate landing that centralizes 280+ projects in Guatemala with a fast, personalized experience and 100% digital mortgage prequalification.",
-    video: "assets/vivienda-gtc.mp4",
-    image: "assets/vivienda-gtc.png",
+    video: "assets/vivienda-gtc.mp4", image: "assets/vivienda-gtc.png",
     sections: {
       Overview: "Vivienda GTC is a real estate landing page designed to centralize over 280 housing projects across Guatemala, offering users a fast, accessible, and personalized browsing experience. The platform connects qualified prospects directly with developers while enabling 100% digital mortgage prequalification through Banco G&T Continental. The solution aims to simplify property discovery and accelerate access to financing opportunities in a single digital experience.",
       Challenge: "Real estate discovery was fragmented across multiple sources, making it difficult for users to explore available projects, compare options, and understand financing possibilities early in the journey. There was a need to create a centralized experience that could scale content, support different search behaviors, and reduce friction between exploration and financial decision-making. Additionally, the platform needed to provide immediate feedback through mortgage simulations and prequalification, while ensuring clarity and accessibility across devices.",
@@ -62,16 +51,12 @@ const PROJECTS = [
     }
   },
   {
-    id: "tipo-de-cambio",
-    ref: "TC-2025-04",
-    title: "Tipo de Cambio",
-    year: "2025",
-    role: "Lead Designer",
-    scope: "UX UI · Product Design",
+    id: "tipo-de-cambio", ref: "TC-2025-04", code: "TC", cat: "fintech", catLabel: "Fintech",
+    title: "Tipo de Cambio", sub: "Real-time USD → GTQ", year: "2025",
+    role: "Lead Designer", scope: "UX UI · Product Design",
     tags: ["UX UI Design", "Web", "Responsive", "Product Design"],
     desc: "A dedicated section displaying the real-time USD → GTQ exchange rate, with clear and accessible currency conversion information.",
-    video: "assets/tipo-de-cambio.mp4",
-    image: "assets/tipo-de-cambio.png",
+    video: "assets/tipo-de-cambio.mp4", image: "assets/tipo-de-cambio.png",
     sections: {
       Overview: "The Exchange Rate project focused on designing a dedicated section that allows users to view the real-time exchange rate from US dollars (USD) to Guatemalan quetzals (GTQ). The solution provides clear, reliable, and easily accessible currency information within the platform. The feature supports users who require quick financial reference as part of broader decision-making and transactional flows.",
       Challenge: "Users needed a simple and trustworthy way to check the current exchange rate without leaving the platform or navigating complex financial tools. Existing solutions were either hidden, unintuitive, or overloaded with unnecessary information. The main challenge was to surface critical exchange rate data clearly, ensuring accuracy, readability, and contextual relevance without adding friction to the user experience.",
@@ -81,23 +66,18 @@ const PROJECTS = [
   }
 ];
 
-/* ============ Live clock (GMT-6, no DST in Guatemala) ============ */
+/* ============ Live clock (GMT-6, sin DST) ============ */
 function tickClock() {
-  const now = new Date();
-  const fmt = new Intl.DateTimeFormat("en-GB", {
-    timeZone: "America/Guatemala",
-    hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
-  });
-  const t = fmt.format(now);
-  const el = document.getElementById("clock");
-  const elF = document.getElementById("clock-footer");
-  if (el) el.textContent = t;
-  if (elF) elF.textContent = t.slice(0, 5);
+  const t = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "America/Guatemala", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
+  }).format(new Date());
+  const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+  set("clock", t); set("clock-footer", t.slice(0, 5)); set("clock-board", t.slice(0, 5));
 }
 tickClock();
 setInterval(tickClock, 1000);
 
-/* ============ Split-flap role board ============ */
+/* ============ Split-flap roles ============ */
 const ROLES = ["Product Designer", "UX·UI Designer", "Web Designer"];
 (function flapLoop() {
   const viewport = document.querySelector(".flap__viewport");
@@ -116,201 +96,173 @@ const ROLES = ["Product Designer", "UX·UI Designer", "Web Designer"];
   }, 3200);
 })();
 
-/* ============ Ticker: duplicate group for seamless loop ============ */
+/* ============ Ticker ============ */
 (function ticker() {
   const track = document.querySelector(".ticker__track");
-  if (!track) return;
-  track.appendChild(track.firstElementChild.cloneNode(true));
+  if (track) track.appendChild(track.firstElementChild.cloneNode(true));
 })();
 
-/* ============ Build ledger rows ============ */
-const ledger = document.getElementById("ledger");
+/* ============ Project cards ============ */
+const cards = document.getElementById("cards");
 PROJECTS.forEach((p, idx) => {
   const li = document.createElement("li");
-  li.className = "ledger__row reveal";
-  li.style.setProperty("--d", `${idx * 0.06}s`);
+  li.className = "pcard reveal";
+  li.dataset.cat = p.cat;
+  li.style.setProperty("--d", `${idx * 0.08}s`);
   li.innerHTML = `
-    <button class="ledger__btn" data-project="${idx}" data-cursor-view aria-haspopup="dialog">
-      <span class="ledger__ref"><strong>${p.ref}</strong><em>${p.year}</em></span>
-      <span class="ledger__title">${p.title}</span>
-      <span class="ledger__desc">${p.desc}</span>
-      <svg class="ledger__arrow" width="26" height="26" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-        <path d="M2 8h12M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
+    <button class="pcard__btn" data-project="${idx}" data-cursor-view aria-haspopup="dialog">
+      <div class="pcard__media">
+        <div class="pcard__art">
+          <div class="pcard__badges"><span class="badge">${p.catLabel}</span><span class="badge">${p.year}</span></div>
+          <span class="pcard__refbig">${p.code}</span>
+        </div>
+        ${p.image ? `<img src="${p.image}" alt="${p.title}" loading="lazy" onload="this.classList.add('is-loaded')" onerror="this.remove()">` : `<video src="${p.video}#t=0.5" muted playsinline preload="metadata" tabindex="-1" aria-hidden="true" onloadeddata="this.classList.add('is-loaded')" onerror="this.remove()"></video>`}
+      </div>
+      <div class="pcard__body">
+        <div class="pcard__top"><span>${p.ref}</span><span>${p.role}</span></div>
+        <h3 class="pcard__title">${p.title}</h3>
+        <span class="pcard__sub">${p.sub}</span>
+        <p class="pcard__desc">${p.desc}</p>
+        <ul class="pcard__tags">${p.tags.slice(0, 3).map(t => `<li>${t}</li>`).join("")}</ul>
+        <span class="pcard__view">View case study
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+      </div>
     </button>`;
-  ledger.appendChild(li);
+  cards.appendChild(li);
 });
 
-/* ============ Floating media preview (desktop) ============ */
-const preview = document.getElementById("preview");
-const previewMedia = document.getElementById("preview-media");
-let pv = { x: innerWidth / 2, y: innerHeight / 2, tx: 0, ty: 0, active: false, raf: null };
-
-function previewFrame() {
-  pv.x += (pv.tx - pv.x) * 0.12;
-  pv.y += (pv.ty - pv.y) * 0.12;
-  const vel = (pv.tx - pv.x) * 0.018;
-  const rot = Math.max(-6, Math.min(6, vel));
-  preview.style.transform =
-    `translate(${pv.x}px, ${pv.y}px) translate(-50%, -50%) rotate(${rot}deg)` +
-    (pv.active ? " scale(1)" : " scale(0.86)");
-  pv.raf = requestAnimationFrame(previewFrame);
-}
-
-if (finePointer && !reducedMotion) {
-  document.addEventListener("mousemove", (e) => { pv.tx = e.clientX; pv.ty = e.clientY; });
-  pv.raf = requestAnimationFrame(previewFrame);
-
-  ledger.querySelectorAll(".ledger__btn").forEach((btn) => {
-    const p = PROJECTS[+btn.dataset.project];
-    btn.addEventListener("mouseenter", () => {
-      previewMedia.innerHTML = "";
-      const v = document.createElement("video");
-      v.src = p.video;
-      v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = true;
-      if (p.image) v.poster = p.image;
-      previewMedia.appendChild(v);
-      v.play().catch(() => {});
-      pv.active = true;
-      preview.classList.add("is-active");
-    });
-    btn.addEventListener("mouseleave", () => {
-      pv.active = false;
-      preview.classList.remove("is-active");
-      setTimeout(() => { if (!pv.active) previewMedia.innerHTML = ""; }, 380);
-    });
-  });
-}
+/* ============ Filters ============ */
+document.querySelectorAll(".filter").forEach((b) => {
+  const f = b.dataset.filter, n = f === "all" ? PROJECTS.length : PROJECTS.filter((p) => p.cat === f).length;
+  const c = b.querySelector(".count"); if (c) c.textContent = n;
+});
+document.getElementById("filters").addEventListener("click", (e) => {
+  const btn = e.target.closest(".filter");
+  if (!btn) return;
+  document.querySelectorAll(".filter").forEach((b) => { b.classList.toggle("is-active", b === btn); b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+  const f = btn.dataset.filter;
+  cards.querySelectorAll(".pcard").forEach((c) => c.classList.toggle("is-hidden", f !== "all" && c.dataset.cat !== f));
+});
 
 /* ============ Case overlay ============ */
 const caseEl = document.getElementById("case");
 const caseScroll = caseEl.querySelector(".case__scroll");
-let activeCase = -1;
-let lastFocus = null;
+let activeCase = -1, lastFocus = null;
 
 function openCase(idx, { focus = true } = {}) {
   const p = PROJECTS[idx];
   activeCase = idx;
-  document.getElementById("case-ref").textContent =
-    `${String(idx + 1).padStart(2, "0")} / ${String(PROJECTS.length).padStart(2, "0")} — ${p.ref}`;
+  document.getElementById("case-ref").textContent = `${String(idx + 1).padStart(2, "0")} / ${String(PROJECTS.length).padStart(2, "0")} — ${p.ref}`;
   document.getElementById("case-title").textContent = p.title;
   document.getElementById("case-year").textContent = p.year;
   document.getElementById("case-role").textContent = p.role;
   document.getElementById("case-scope").textContent = p.scope;
-  document.getElementById("case-tags").innerHTML =
-    p.tags.map((t) => `<li>${t}</li>`).join("");
+  document.getElementById("case-tags").innerHTML = p.tags.map((t) => `<li>${t}</li>`).join("");
 
   const media = document.getElementById("case-media");
   media.innerHTML = "";
   const v = document.createElement("video");
-  v.src = p.video;
-  v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = true;
+  v.src = p.video; v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = true;
   v.setAttribute("aria-label", `${p.title} interface walkthrough`);
   if (p.image) v.poster = p.image;
   media.appendChild(v);
   v.play().catch(() => {});
 
   document.getElementById("case-body").innerHTML = Object.entries(p.sections)
-    .map(([h, body]) => `<section class="case__section"><h3>${h}</h3><p>${body}</p></section>`)
-    .join("");
-
-  const next = PROJECTS[(idx + 1) % PROJECTS.length];
-  document.getElementById("case-next-title").textContent = next.title;
+    .map(([h, body]) => `<section class="case__section"><h3>${h}</h3><p>${body}</p></section>`).join("");
+  document.getElementById("case-next-title").textContent = PROJECTS[(idx + 1) % PROJECTS.length].title;
 
   caseEl.hidden = false;
   requestAnimationFrame(() => requestAnimationFrame(() => caseEl.classList.add("is-open")));
   document.body.classList.add("case-open");
   caseScroll.scrollTop = 0;
-  if (focus) {
-    lastFocus = document.activeElement;
-    document.getElementById("case-close").focus({ preventScroll: true });
-  }
-  pv.active = false;
-  preview.classList.remove("is-active");
+  if (focus) lastFocus = document.activeElement;
+  document.getElementById("case-close").focus({ preventScroll: true });
 }
-
 function closeCase() {
   caseEl.classList.remove("is-open");
   document.body.classList.remove("case-open");
   const media = document.getElementById("case-media");
-  setTimeout(() => {
-    caseEl.hidden = true;
-    media.innerHTML = "";
-  }, 650);
+  setTimeout(() => { caseEl.hidden = true; media.innerHTML = ""; }, 650);
   if (lastFocus) lastFocus.focus({ preventScroll: true });
   activeCase = -1;
 }
-
-ledger.addEventListener("click", (e) => {
-  const btn = e.target.closest(".ledger__btn");
-  if (btn) openCase(+btn.dataset.project);
-});
+cards.addEventListener("click", (e) => { const b = e.target.closest(".pcard__btn"); if (b) openCase(+b.dataset.project); });
 document.getElementById("case-close").addEventListener("click", closeCase);
 document.getElementById("case-next").addEventListener("click", () => {
-  const nextIdx = (activeCase + 1) % PROJECTS.length;
+  const n = (activeCase + 1) % PROJECTS.length;
   caseEl.classList.remove("is-open");
-  setTimeout(() => { openCase(nextIdx, { focus: false }); }, 620);
+  setTimeout(() => openCase(n, { focus: false }), 620);
 });
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && activeCase !== -1) closeCase();
+  if (activeCase === -1) return;
+  if (e.key === "Escape") { closeCase(); return; }
+  if (e.key !== "Tab") return;
+  const f = [...caseEl.querySelectorAll("button, a[href]")].filter((el) => !el.disabled);
+  if (!f.length) return;
+  const first = f[0], last = f[f.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
 });
 
-/* ============ Scroll reveals ============ */
-const io = new IntersectionObserver(
-  (entries) => entries.forEach((en) => {
-    if (en.isIntersecting) {
-      en.target.classList.add("in-view");
-      en.target.querySelectorAll(".reveal-scroll-line").forEach((s) => s.classList.add("in-view"));
-      io.unobserve(en.target);
-    }
-  }),
-  { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
-);
+/* ============ Scroll reveals + stat counters ============ */
+function countUp(el) {
+  const target = +el.dataset.count, suffix = el.dataset.suffix || "";
+  if (reducedMotion) { el.textContent = target + suffix; return; }
+  const start = performance.now(), dur = 1200;
+  (function step(now) {
+    const k = Math.min(1, (now - start) / dur), eased = 1 - Math.pow(1 - k, 3);
+    el.textContent = Math.round(target * eased) + suffix;
+    if (k < 1) requestAnimationFrame(step);
+  })(start);
+}
+const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+  if (!en.isIntersecting) return;
+  en.target.classList.add("in-view");
+  en.target.querySelectorAll("[data-count]").forEach(countUp);
+  io.unobserve(en.target);
+}), { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
 document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
-/* Masked lines sit outside their clipping parent until revealed, so they
-   never intersect — observe the nearest block ancestor instead. */
-document.querySelectorAll(".reveal-scroll-line").forEach((el) => {
-  io.observe(el.closest("h1, h2, h3, section, div") || el.parentElement);
+
+/* ============ Contact form (mailto — sin backend) ============ */
+document.getElementById("form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const f = e.target; let ok = true;
+  ["name", "email", "message"].forEach((n) => {
+    const el = f.elements[n];
+    const bad = !el.value.trim() || (n === "email" && !/^\S+@\S+\.\S+$/.test(el.value));
+    el.classList.toggle("is-invalid", bad); if (bad) ok = false;
+  });
+  if (!ok) return;
+  const subject = f.elements.subject.value.trim() || "Project inquiry";
+  const body = `${f.elements.message.value}\n\n— ${f.elements.name.value} (${f.elements.email.value})`;
+  window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 });
 
 /* ============ Custom cursor ============ */
 const cursor = document.querySelector(".cursor");
 if (finePointer && !reducedMotion) {
   document.body.classList.add("has-cursor");
-  let cx = -100, cy = -100, ctx = -100, cty = -100;
-  document.addEventListener("mousemove", (e) => { ctx = e.clientX; cty = e.clientY; });
-  (function cursorFrame() {
-    cx += (ctx - cx) * 0.35;
-    cy += (cty - cy) * 0.35;
+  let cx = -100, cy = -100, tx = -100, ty = -100;
+  document.addEventListener("mousemove", (e) => { tx = e.clientX; ty = e.clientY; });
+  (function frame() {
+    cx += (tx - cx) * 0.35; cy += (ty - cy) * 0.35;
     cursor.style.transform = `translate(${cx}px, ${cy}px) translate(-50%, -50%)`;
-    requestAnimationFrame(cursorFrame);
+    requestAnimationFrame(frame);
   })();
   document.addEventListener("mouseover", (e) => {
-    if (e.target.closest("[data-cursor-view]")) {
-      cursor.classList.add("is-view");
-      cursor.classList.remove("is-hover");
-    } else if (e.target.closest("a, button, [data-cursor]")) {
-      cursor.classList.add("is-hover");
-      cursor.classList.remove("is-view");
-    } else {
-      cursor.classList.remove("is-hover", "is-view");
-    }
+    if (e.target.closest("[data-cursor-view]")) { cursor.classList.add("is-view"); cursor.classList.remove("is-hover"); }
+    else if (e.target.closest("a, button, [data-cursor]")) { cursor.classList.add("is-hover"); cursor.classList.remove("is-view"); }
+    else cursor.classList.remove("is-hover", "is-view");
   });
-}
 
-/* ============ Magnetic buttons ============ */
-if (finePointer && !reducedMotion) {
   document.querySelectorAll("[data-magnetic]").forEach((el) => {
-    const strength = 0.32;
-    el.style.transition = "transform 0.4s cubic-bezier(0.22, 1, 0.36, 1)";
+    el.style.transition = "transform .4s cubic-bezier(0.22, 1, 0.36, 1)";
     el.addEventListener("mousemove", (e) => {
       const r = el.getBoundingClientRect();
-      const dx = e.clientX - (r.left + r.width / 2);
-      const dy = e.clientY - (r.top + r.height / 2);
-      el.style.transform = `translate(${dx * strength}px, ${dy * strength}px)`;
+      el.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.3}px, ${(e.clientY - r.top - r.height / 2) * 0.3}px)`;
     });
-    el.addEventListener("mouseleave", () => {
-      el.style.transform = "translate(0, 0)";
-    });
+    el.addEventListener("mouseleave", () => { el.style.transform = "translate(0,0)"; });
   });
 }
