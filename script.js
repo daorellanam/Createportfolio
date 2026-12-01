@@ -249,6 +249,10 @@ function cfLayout() {
     let o = pos - cfCur;
     if (o > n / 2) o -= n; else if (o < -n / 2) o += n;
     const a = Math.abs(o), s = Math.sign(o);
+    /* when the ring wraps, a cover jumps to the other side: skip its transition so it does not sweep across */
+    const jump = b._o !== undefined && Math.abs(o - b._o) > 1.5;
+    b._o = o;
+    if (jump) b.style.transition = "none";
     b.style.transform = o === 0 ? "translateZ(60px)"
       : `translateX(${s * (step + (a - 1) * 38)}%) translateZ(${-60 - a * 70}px) rotateY(${-s * 52}deg) scale(${1 - a * .04})`;
     b.style.zIndex = String(10 - a);
@@ -257,6 +261,7 @@ function cfLayout() {
     b.style.pointerEvents = a > 2 ? "none" : "auto";
     b.tabIndex = o === 0 ? 0 : -1;
     b.setAttribute("aria-current", o === 0 ? "true" : "false");
+    if (jump) { void b.offsetWidth; b.style.transition = ""; }
   });
   [...cfDots.children].forEach((d, i) => d.setAttribute("aria-current", i === cfCur ? "true" : "false"));
   const p = PROJECTS[cfList[cfCur]];
@@ -283,10 +288,10 @@ window.addEventListener("resize", cfLayout);
   stage.addEventListener("pointerup", (e) => {
     if (x0 === null) return;
     const dx = e.clientX - x0; x0 = null;
-    if (Math.abs(dx) > 40) { cfMoved = true; cfGo(cfCur + (dx < 0 ? 1 : -1)); return; }
+    if (Math.abs(dx) > 40) { cfMoved = true; setTimeout(() => { cfMoved = false; }, 400); cfGo(cfCur + (dx < 0 ? 1 : -1)); return; }
     /* a tap beside the front cover brings the neighbour forward */
     if (Math.abs(dx) <= 10 && !e.target.closest(".cf__cover")) {
-      cfMoved = true; /* swallow the click that follows */
+      cfMoved = true; setTimeout(() => { cfMoved = false; }, 400); /* swallow the click that follows */
       const r = stage.getBoundingClientRect();
       cfGo(cfCur + (e.clientX < r.left + r.width / 2 ? -1 : 1));
     }
