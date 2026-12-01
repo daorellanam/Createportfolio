@@ -223,7 +223,7 @@ const cfCovers = PROJECTS.map((p, idx) => {
   const b = document.createElement("button");
   b.type = "button"; b.className = "cf__cover"; b.dataset.project = idx;
   b.setAttribute("aria-label", `${p.title}, ${p.catLabel}, ${p.year}`);
-  b.innerHTML = `<span class="badge cf__tag">${p.catLabel}</span><img src="${p.cover}" alt="" loading="lazy" draggable="false">`;
+  b.innerHTML = `<img src="${p.cover}" alt="" loading="lazy" draggable="false">`;
   b.addEventListener("click", () => {
     if (cfMoved) { cfMoved = false; return; }
     if (cfList.indexOf(idx) === cfCur) openCase(idx);
