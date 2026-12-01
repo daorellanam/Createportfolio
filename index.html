@@ -150,6 +150,22 @@
 
       <ul class="cards" id="cards"><!-- injected by JS --></ul>
       <div class="cards__more" id="cards-more" hidden></div>
+
+      <!-- Phone cover flow (shown instead of the list on small screens) -->
+      <div class="cf" id="cf" role="group" aria-roledescription="carousel" aria-label="Featured projects">
+        <div class="cf__stage" id="cf-stage"><div class="cf__flow" id="cf-flow"></div></div>
+        <div class="cf__nav">
+          <button class="cf__arrow" id="cf-prev" type="button" aria-label="Previous project" data-cursor><svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="cf__meta" aria-live="polite"><h3 class="cf__title" id="cf-title"></h3><span class="badge" id="cf-chip"></span></div>
+          <button class="cf__arrow" id="cf-next" type="button" aria-label="Next project" data-cursor><svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+        <div class="cf__dots" id="cf-dots"></div>
+        <p class="cf__hint">Tap the front cover to open the case study.</p>
+        <div class="cf__detail">
+          <p class="cf__short" id="cf-short"></p>
+          <button class="more__btn cf__open" id="cf-open" type="button" data-cursor>View case study</button>
+        </div>
+      </div>
     </section>
 
     <!-- CONTACT -->
