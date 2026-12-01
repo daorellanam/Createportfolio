@@ -17,6 +17,7 @@ const PROJECTS = [
     video: "assets/portal-archivo.mp4", image: "assets/portal-archivo.png",
     dur: "0:12",
     short: "Digital archive with traceable loans.",
+    cover: "assets/covers/portal-archivo.jpg",
     ratio: "1350 / 916",
     shots: [
       { src: "assets/shots/portal-archivo-1.jpg", cap: "Sign-in to the Portal de Archivo" },
@@ -40,6 +41,7 @@ const PROJECTS = [
     video: "assets/marketplace-vehiculos.mp4", image: "assets/marketplace-vehiculos.png",
     dur: "0:29",
     short: "Browse, get a quote and prequalify in one flow.",
+    cover: "assets/covers/marketplace-vehiculos.jpg",
     shots: [
       { src: "assets/shots/marketplace-vehiculos-1.jpg", cap: "Search by vehicle type, year, fuel and dealership, with multi-select options" },
       { src: "assets/shots/marketplace-vehiculos-2.jpg", cap: "Brand shortcuts and the most searched vehicles" },
@@ -62,6 +64,7 @@ const PROJECTS = [
     video: "assets/vivienda-gtc.mp4", image: "assets/vivienda-gtc.png", poster: "assets/shots/vivienda-gtc-hero.jpg",
     dur: "0:25",
     short: "280+ projects with digital mortgage prequalification.",
+    cover: "assets/covers/vivienda-gtc.jpg",
     shots: [
       { src: "assets/shots/vivienda-gtc-1.jpg", cap: "Landing: a search-led hero to find a property" },
       { src: "assets/shots/vivienda-gtc-2.jpg", cap: "Search filters: department, municipality, zone, property type and monthly payment" },
@@ -85,6 +88,7 @@ const PROJECTS = [
     video: "assets/tipo-de-cambio.mp4", image: "assets/tipo-de-cambio.png", poster: "assets/shots/tipo-de-cambio-hero.jpg",
     dur: "0:17",
     short: "Real-time USD to GTQ rate and converter.",
+    cover: "assets/covers/tipo-de-cambio.jpg",
     shots: [
       { src: "assets/shots/tipo-de-cambio-1.jpg", cap: "Entry point: a floating Tipo de Cambio button available across the site" },
       { src: "assets/shots/tipo-de-cambio-2.jpg", cap: "Quick converter: USD to GTQ with buy and sell rates for digital banking and branch" },
@@ -181,6 +185,7 @@ document.getElementById("filters").addEventListener("click", (e) => {
   cards.querySelectorAll(".pcard").forEach((c) => c.classList.toggle("is-hidden", f !== "all" && c.dataset.cat !== f));
   showAll = false;
   applyLimit();
+  cfSetFilter();
 });
 
 /* On phones the list shows the first 6 projects, then a "Show all" button */
@@ -209,6 +214,86 @@ moreEl.addEventListener("click", (e) => {
 });
 mqPhone.addEventListener("change", () => { showAll = false; applyLimit(); });
 applyLimit();
+
+/* ============ Phone cover flow ============ */
+const cfFlow = document.getElementById("cf-flow"), cfDots = document.getElementById("cf-dots");
+const cfTitle = document.getElementById("cf-title"), cfChip = document.getElementById("cf-chip"), cfShort = document.getElementById("cf-short");
+let cfList = PROJECTS.map((_, i) => i), cfCur = 0, cfMoved = false;
+const cfCovers = PROJECTS.map((p, idx) => {
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "cf__cover"; b.dataset.project = idx;
+  b.setAttribute("aria-label", `${p.title}, ${p.catLabel}, ${p.year}`);
+  b.innerHTML = `<span class="badge cf__tag">${p.catLabel}</span><img src="${p.cover}" alt="" loading="lazy" draggable="false">`;
+  b.addEventListener("click", () => {
+    if (cfMoved) { cfMoved = false; return; }
+    if (cfList.indexOf(idx) === cfCur) openCase(idx);
+  });
+  cfFlow.appendChild(b);
+  return b;
+});
+function cfBuildDots() {
+  cfDots.innerHTML = "";
+  cfList.forEach((idx, pos) => {
+    const d = document.createElement("button");
+    d.type = "button"; d.className = "cf__dot"; d.setAttribute("aria-label", `Go to ${PROJECTS[idx].title}`);
+    d.addEventListener("click", () => cfGo(pos));
+    cfDots.appendChild(d);
+  });
+}
+function cfLayout() {
+  const n = cfList.length, step = window.innerWidth < 420 ? 78 : 96;
+  cfCovers.forEach((b, idx) => {
+    const pos = cfList.indexOf(idx);
+    b.hidden = pos === -1;
+    if (pos === -1) return;
+    let o = pos - cfCur;
+    if (o > n / 2) o -= n; else if (o < -n / 2) o += n;
+    const a = Math.abs(o), s = Math.sign(o);
+    b.style.transform = o === 0 ? "translateZ(60px)"
+      : `translateX(${s * (step + (a - 1) * 38)}%) translateZ(${-60 - a * 70}px) rotateY(${-s * 52}deg) scale(${1 - a * .04})`;
+    b.style.zIndex = String(10 - a);
+    b.style.opacity = a > 2 ? 0 : 1;
+    b.style.filter = o === 0 ? "none" : `brightness(${0.6 - a * .1})`;
+    b.style.pointerEvents = a > 2 ? "none" : "auto";
+    b.tabIndex = o === 0 ? 0 : -1;
+    b.setAttribute("aria-current", o === 0 ? "true" : "false");
+  });
+  [...cfDots.children].forEach((d, i) => d.setAttribute("aria-current", i === cfCur ? "true" : "false"));
+  const p = PROJECTS[cfList[cfCur]];
+  if (p) { cfTitle.textContent = p.title; cfChip.textContent = `${p.catLabel} · ${p.year}`; cfShort.textContent = p.desc; }
+  document.getElementById("cf").classList.toggle("is-single", n < 2);
+}
+function cfGo(pos) { const n = cfList.length; if (!n) return; cfCur = (pos + n) % n; cfLayout(); }
+function cfSetFilter() {
+  cfList = PROJECTS.map((_, i) => i).filter((i) => !cards.children[i].classList.contains("is-hidden"));
+  cfCur = 0; cfBuildDots(); cfLayout();
+}
+document.getElementById("cf-prev").addEventListener("click", () => cfGo(cfCur - 1));
+document.getElementById("cf-next").addEventListener("click", () => cfGo(cfCur + 1));
+document.getElementById("cf-open").addEventListener("click", () => { if (cfList.length) openCase(cfList[cfCur]); });
+document.getElementById("cf").addEventListener("keydown", (e) => {
+  if (e.key === "ArrowLeft") { cfGo(cfCur - 1); e.preventDefault(); }
+  else if (e.key === "ArrowRight") { cfGo(cfCur + 1); e.preventDefault(); }
+});
+window.addEventListener("resize", cfLayout);
+(function cfSwipe() {
+  const stage = document.getElementById("cf-stage");
+  let x0 = null;
+  stage.addEventListener("pointerdown", (e) => { x0 = e.clientX; cfMoved = false; });
+  stage.addEventListener("pointerup", (e) => {
+    if (x0 === null) return;
+    const dx = e.clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) { cfMoved = true; cfGo(cfCur + (dx < 0 ? 1 : -1)); return; }
+    /* a tap beside the front cover brings the neighbour forward */
+    if (Math.abs(dx) <= 10 && !e.target.closest(".cf__cover")) {
+      cfMoved = true; /* swallow the click that follows */
+      const r = stage.getBoundingClientRect();
+      cfGo(cfCur + (e.clientX < r.left + r.width / 2 ? -1 : 1));
+    }
+  });
+  stage.addEventListener("pointercancel", () => { x0 = null; });
+})();
+cfSetFilter();
 
 /* ============ Case overlay ============ */
 const caseEl = document.getElementById("case");
