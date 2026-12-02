@@ -72,7 +72,7 @@ const PROJECTS = [
       { src: "assets/shots/accesibilidad-centro-control-2.jpg", cap: "The control center open over the full site: exchange rate, locations, phone and chat" },
       { src: "assets/shots/accesibilidad-centro-control-hero.jpg", cap: "Accessibility panel on the right, adapted to the bank's brand" },
       { src: "assets/shots/accesibilidad-centro-control-5.jpg", view: "mobile", cap: "Responsive: the same component on mobile, with the accessibility panel as a full-width sheet" },
-      { src: "assets/shots/accesibilidad-centro-control-6.jpg", view: "mobile", cap: "Responsive component: the collapsed bubble and the expanded control center" }
+      { src: "assets/shots/accesibilidad-centro-control-6.jpg", view: "mobile", cap: "Responsive: the bubble collapsed, and the control center open over the full site" }
     ],
     sections: {
       Overview: "This project designed a persistent floating component for the bank's website that groups two things in one place: a new accessibility button and a consolidated control center with the quick actions users already rely on, exchange rate, locations, the 1718 phone line and chat. It was designed for the Personas and Empresas segments, on desktop and responsive.",
