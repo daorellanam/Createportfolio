@@ -9,7 +9,7 @@ const EMAIL = "daorellanamgt@gmail.com";
 /* ============ Data (de los case studies publicados) ============ */
 const PROJECTS = [
   {
-    id: "portal-archivo", ref: "AR-2026-01", code: "AR", cat: "gov", catLabel: "Operations",
+    id: "portal-archivo", date: "2026-03", code: "AR", cat: "gov", catLabel: "Operations",
     title: "Portal Archivo", sub: "Document management platform", year: "2026",
     role: "Lead Designer", scope: "UX UI · Product Design",
     tags: ["UX Research", "Web", "Responsive", "Product Design"],
@@ -33,7 +33,108 @@ const PROJECTS = [
     }
   },
   {
-    id: "marketplace-vehiculos", ref: "MV-2025-02", code: "MV", cat: "fintech", catLabel: "Fintech",
+    id: "fondo-de-ahorro", date: "2026-04-13", requested: "2026-03-16", code: "FA", cat: "fintech", catLabel: "Fintech",
+    title: "Fondo de Ahorro Digital", sub: "Digital account · savings product", year: "2026",
+    role: "Lead Designer", scope: "UX UI · Product Design",
+    tags: ["UX UI Design", "Web", "Responsive", "Product Design"],
+    desc: "An optional savings fund offered at the end of the digital account opening flow — a guided offer, a live growth simulator and a short setup form, all without leaving the journey.",
+    video: "assets/fondo-ahorro.mp4", image: "assets/fondo-ahorro.png", poster: "assets/shots/fondo-ahorro-1.jpg",
+    dur: "0:19",
+    short: "Open a savings fund right after your account.",
+    cover: "assets/covers/fondo-ahorro.jpg",
+    shots: [
+      { src: "assets/shots/fondo-ahorro-1.jpg", cap: "The offer: three-step progress, a success message and an interactive growth simulator" },
+      { src: "assets/shots/fondo-ahorro-2.jpg", cap: "The setup: debit account, contribution, first payment date, frequency and term" },
+      { src: "assets/shots/fondo-ahorro-3.jpg", cap: "The receipt: the account and the new fund summarized in one voucher" },
+      { src: "assets/shots/fondo-ahorro-4.jpg", view: "mobile", cap: "Responsive: the offer, the setup and the receipt on mobile" },
+      { src: "assets/shots/fondo-ahorro-5.jpg", view: "mobile", cap: "The mobile receipt, from the confirmation to the next steps" }
+    ],
+    sections: {
+      Overview: "Fondo de Ahorro Digital is a savings product that Banco G&T Continental offers at the end of its Cuenta Digital opening flow. The experience lets a new customer discover the product, simulate how a deposit could grow over time, and open the fund in a few minutes, without leaving the flow or providing additional documents.",
+      Challenge: "The savings fund needed a natural place inside the account opening flow, right after the account is created, without becoming an interruption; customers who decline can still find it later in online banking. The offer had to feel like a natural next step rather than an interruption: it needed to communicate value quickly, add no friction to the main account opening, and cover several paths, such as customers who decline or who use different currencies, while reusing the visual language and components of the existing flow.",
+      Approach: "I designed a post-creation moment that confirms the account is ready, shows a three-step progress indicator, and presents an interactive simulator where the customer enters an amount, in quetzales or dollars, and sees the projected growth across three terms. A clear decision between declining and continuing keeps the main journey intact, with a reminder that the benefit stays available in online banking. For those who continue, a guided form captures the debit account, contribution, first payment date, frequency and term, with a live projection, optional additional protection, beneficiaries reused from the account flow, terms and a contract preview. The final receipt brings the account and the fund together, and declining leads to the same receipt without the fund.",
+      Outcome: "The flow integrates the savings fund as an optional step of Cuenta Digital, giving customers an immediate, low-friction way to start saving while preserving the original account opening journey. The project was delivered with a complete hand-off: a screen-by-screen breakdown, validation rules, responsive versions and an updated UI kit, ready for development.",
+      Note: "All names, account numbers, amounts and rates shown in these screens are fictitious sample data used for the design."
+    }
+  },
+  {
+    id: "accesibilidad-centro-control", date: "2026-06-22", requested: "2026-05-08", code: "AC", cat: "fintech", catLabel: "Fintech",
+    title: "Accessibility & Control Center", sub: "Floating component · accessibility", year: "2026",
+    role: "Lead Designer", scope: "UX UI · Product Design",
+    tags: ["UX UI Design", "Accessibility", "Responsive", "Product Design"],
+    desc: "A single floating bubble that brings a new accessibility panel together with the site's quick actions, designed for both customer segments on desktop and mobile.",
+    video: "assets/accesibilidad-centro-control.mp4", image: "assets/accesibilidad-centro-control.png", poster: "assets/shots/accesibilidad-centro-control-hero.jpg",
+    dur: "0:19",
+    short: "One bubble for accessibility and quick help.",
+    cover: "assets/covers/accesibilidad-centro-control.jpg",
+    shots: [
+      { src: "assets/shots/accesibilidad-centro-control-1.jpg", cap: "The floating bubble: accessibility on top, control center below, visible while the user navigates" },
+      { src: "assets/shots/accesibilidad-centro-control-2.jpg", cap: "The control center open over the full site: exchange rate, locations, phone and chat" },
+      { src: "assets/shots/accesibilidad-centro-control-hero.jpg", cap: "Accessibility panel on the right, adapted to the bank's brand" },
+      { src: "assets/shots/accesibilidad-centro-control-5.jpg", view: "mobile", cap: "Responsive: the same component on mobile, with the accessibility panel as a full-width sheet" },
+      { src: "assets/shots/accesibilidad-centro-control-6.jpg", view: "mobile", cap: "Responsive component: the collapsed bubble and the expanded control center" }
+    ],
+    sections: {
+      Overview: "This project designed a persistent floating component for the bank's website that groups two things in one place: a new accessibility button and a consolidated control center with the quick actions users already rely on, exchange rate, locations, the 1718 phone line and chat. It was designed for the Personas and Empresas segments, on desktop and responsive.",
+      Challenge: "The site needed to add accessibility options without adding clutter to a screen that already surfaced several quick actions. The new component had to stay visible at all times, coexist with the panels those actions open, and behave consistently across two customer segments and screen sizes. The accessibility features themselves come from a third-party provider, so the design also had to work with whichever functions the bank decides to contract.",
+      Approach: "I designed a single vertical bubble anchored to the bottom right corner, with the accessibility button on top and the control center button below, joined by a thin line that reads as one component. The control center expands into the four actions and follows one simple rule: experiences that open their own panel, such as exchange rate and chat, close the control center and move it to the background, while those that navigate or trigger an external action, such as locations and calling, keep the current behavior. The accessibility panel opens on the right without covering the header, adapted to the corporate identity in its tab, background and main button, with room for any set of features. The same component serves desktop and responsive, changing only its position.",
+      Outcome: "The result is one consistent entry point for accessibility and quick help across both segments and screen sizes. The project was delivered with a full hand-off covering the component anatomy, sizes and colors, the behavior of each action, and a panel prepared to host the accessibility features the bank contracts."
+    }
+  },
+  {
+    id: "cuenta-digital-mejoras", date: "2026-06-18", requested: "2026-06-08", code: "CD", cat: "fintech", catLabel: "Fintech",
+    title: "Cuenta Digital Improvements", sub: "Digital account · opening flow", year: "2026",
+    role: "Lead Designer", scope: "UX UI · Product Design",
+    tags: ["UX UI Design", "Web", "Responsive", "Product Design"],
+    desc: "End-to-end improvements to the bank's 100% digital account opening: location permission recovery, smarter biometric guidance, standardized popups and a redesigned welcome email.",
+    video: "assets/cuenta-digital-mejoras.mp4", image: "assets/cuenta-digital-mejoras.png", poster: "assets/shots/cuenta-digital-mejoras-hero.jpg",
+    dur: "0:23",
+    short: "A clearer, smoother digital account opening.",
+    cover: "assets/covers/cuenta-digital-mejoras.jpg",
+    shots: [
+      { src: "assets/shots/cuenta-digital-mejoras-1.jpg", cap: "Onboarding carousel: three rotating slides, each highlighting one benefit of the account" },
+      { src: "assets/shots/cuenta-digital-mejoras-hero.jpg", cap: "Location guides on desktop: a pre-prompt and recovery steps for Chrome, Edge and Safari" },
+      { src: "assets/shots/cuenta-digital-mejoras-3.jpg", cap: "Standardized popups: four error states under one structure" },
+      { src: "assets/shots/cuenta-digital-mejoras-m.jpg", view: "mobile", cap: "Location guides on mobile: step-by-step recovery for iOS and Android" },
+      { src: "assets/shots/cuenta-digital-mejoras-6.jpg", view: "mobile", cap: "Mobile onboarding: the same carousel, with a swipe-up guide to reveal the form" }
+    ],
+    sections: {
+      Overview: "Cuenta Digital is the bank's 100% digital account opening flow. This project improved it end to end, from a redesigned onboarding carousel and a clearer location permission experience to smarter biometric guidance, standardized popups and a redesigned welcome email.",
+      Challenge: "Location is required to verify an account request, but browsers handle the permission differently on desktop, Android and iOS, and a blocked permission left customers stuck without a clear way out. Marketing analysis also showed drop-off among users arriving from social media ads, whose in-app browsers handle location permission poorly. The flow had smaller inconsistencies too: a single static message on the first screen, an incorrect version of the brand logo, errors designed in different ways, no feedback while the system validated data, token messages that caused confusion, and a welcome email that did not follow the bank's other communications.",
+      Approach: "On the first screen I replaced the static message with a carousel of three slides that rotates every five seconds, each one highlighting a benefit: an active, fast, secure and 100% digital account, free membership with promotions, and transfers and payments from the first day with alerts. For location, I mapped every scenario and designed a screen for each: an explanation of why the location is needed when the customer closes the browser prompt without deciding, and a recovery guide when it is blocked, tailored to Chrome and Edge, Safari, Android and iOS, with three steps on desktop and four on mobile, plus an animated browser mockup on mobile that changes every four seconds. Biometric messages react to real conditions during the scan, such as low light or glasses, instead of following a timer. Four error states were standardized under one structure, and I added a loading screen, clearer token and benefit messages, consistent form labels, the correct logo across the flow, and a welcome email for desktop and mobile. For ads opened inside social media browsers I recommended an external link icon and a fallback guide to open the page in the default browser.",
+      Outcome: "The flow now opens with a clearer value proposition, offers a path forward in every permission scenario and gives consistent feedback at each step, while the popups and the email follow the bank's visual language. The project was delivered with a full hand-off that documents each scenario by browser, device and operating system."
+    }
+  },
+  {
+    id: "calculadoras-financieras", date: "2026-06-18", requested: "2026-04-23", code: "CF", cat: "fintech", catLabel: "Fintech",
+    title: "Financial Calculators", sub: "Landing · calculators · product pages", year: "2026",
+    role: "Lead Designer", scope: "UX UI · Product Design",
+    tags: ["UX UI Design", "Web", "Responsive", "Product Design"],
+    desc: "A single home for the bank's financial calculators, their integration into every product page, and a new look and input system for each existing calculator, delivered in three MVPs.",
+    video: "assets/calculadoras-financieras.mp4", image: "assets/calculadoras-financieras.png", poster: "assets/shots/calculadoras-financieras-1.jpg",
+    dur: "0:26",
+    short: "One home for every financial calculator.",
+    cover: "assets/covers/calculadoras-financieras.jpg",
+    shots: [
+      { src: "assets/shots/calculadoras-financieras-1.jpg", cap: "Landing: hero, category tabs and an intro carousel that rotates every 10 seconds" },
+      { src: "assets/shots/calculadoras-financieras-2.jpg", cap: "Calculator: setup panel on the left, live projection and installment table on the right" },
+      { src: "assets/shots/calculadoras-financieras-3.jpg", cap: "Product page: a banner invites customers to calculate without leaving the page" },
+      { src: "assets/shots/calculadoras-financieras-4.jpg", cap: "Standardized inputs: radio buttons for single choices, chips for short lists and dropdowns for terms" },
+      { src: "assets/shots/calculadoras-financieras-5.jpg", cap: "Downloadable quote: brand header, configuration summary and installment table" },
+      { src: "assets/shots/calculadoras-financieras-6.jpg", view: "mobile", cap: "Mobile: the landing hero and the projection, collapsed with See more and expanded with See less" },
+      { src: "assets/shots/calculadoras-financieras-7.jpg", view: "mobile", cap: "Mobile: setup and the collapsed projection with a See more link" },
+      { src: "assets/shots/calculadoras-financieras-8.jpg", view: "mobile", cap: "Mobile: the calculator below the category tabs, then the projection and installment table" },
+      { src: "assets/shots/calculadoras-financieras-9.jpg", view: "mobile", cap: "Mobile: the landing, from the hero and intro carousel to the contact channels" }
+    ],
+    sections: {
+      Overview: "Financial Calculators is a redesign of how the bank presents its simulators: a dedicated landing, an entry point inside every product page, and a new look and structure for each existing calculator. It was delivered in three MVPs for the Personas and Empresas segments, on desktop and mobile.",
+      Challenge: "Calculators were reached one product at a time and had grown on their own, with different input patterns for similar data. The goal was to give them a single home, bring them to the product pages where customers make decisions, and make every calculator, each with its own financial parameters such as ISR, IVA, down payment or fees, feel like one system. On mobile, the projection had to fit a small screen without hiding the number that matters most.",
+      Approach: "MVP 1 created the landing: a hero, tabs for the macro categories and an intro carousel that rotates every ten seconds, so no product is selected by default. Choosing a category replaces the carousel with a setup panel, Configúralo a tu manera, and a live estimated projection with its installment table and a Solicitar button. It is reachable from the Productos y servicios menu and from the footer, renamed Calculadoras Financieras for Personas and Calculadoras Empresariales for Empresas. MVP 2 added a banner to each product page whose Calcular ahora button opens the same calculator below it, without leaving the page. MVP 3 redesigned every existing calculator on the new system and standardized its inputs by the kind of data: chips for short lists that used to be dropdowns, dropdowns for terms and installments that used to be chips of uneven size, and radio buttons for single choices such as currency. The downloadable quote was redesigned too, with the bank's header, a summary of the configuration and the installment table. On mobile the projection collapses to the total with a See more link, and in product pages the calculator opens as a bottom sheet.",
+      Outcome: "The calculators now share one home, one structure and one set of input patterns, reachable from the menu, the footer and every product page, on desktop and mobile. The project was delivered as three MVPs with a hand-off that covers both segments, every calculator and the mobile behavior."
+    }
+  },
+  {
+    id: "marketplace-vehiculos", date: "2025-11", code: "MV", cat: "fintech", catLabel: "Fintech",
     title: "Marketplace de Vehículos", sub: "Vehicle marketplace · prequalification", year: "2025",
     role: "Lead Designer", scope: "UX UI · Product Design",
     tags: ["UX UI Design", "Web", "Responsive", "Product Design"],
@@ -56,7 +157,7 @@ const PROJECTS = [
     }
   },
   {
-    id: "vivienda-gtc", ref: "VG-2025-03", code: "VG", cat: "realestate", catLabel: "Real estate",
+    id: "vivienda-gtc", date: "2025-09", code: "VG", cat: "realestate", catLabel: "Real estate",
     title: "Vivienda GTC", sub: "Real estate · digital mortgage", year: "2025",
     role: "Lead Designer", scope: "UX UI · Product Design",
     tags: ["UX UI Design", "Web", "Responsive", "Product Design"],
@@ -80,7 +181,7 @@ const PROJECTS = [
     }
   },
   {
-    id: "tipo-de-cambio", ref: "TC-2025-04", code: "TC", cat: "fintech", catLabel: "Fintech",
+    id: "tipo-de-cambio", date: "2025-06", code: "TC", cat: "fintech", catLabel: "Fintech",
     title: "Tipo de Cambio", sub: "Real-time USD → GTQ", year: "2025",
     role: "Lead Designer", scope: "UX UI · Product Design",
     tags: ["UX UI Design", "Web", "Responsive", "Product Design"],
@@ -102,6 +203,13 @@ const PROJECTS = [
     }
   }
 ];
+
+/* Desktop screens first, then responsive ones */
+PROJECTS.forEach((p) => { p.shots = [...p.shots.filter((x) => x.view !== "mobile"), ...p.shots.filter((x) => x.view === "mobile")]; });
+
+/* Newest first, by delivery date from each project report (ties broken by request date); refs are numbered by that order */
+PROJECTS.sort((a, b) => b.date.localeCompare(a.date) || (b.requested || "").localeCompare(a.requested || ""));
+PROJECTS.forEach((p, i) => { p.ref = `${p.code}-${p.year}-${String(i + 1).padStart(2, "0")}`; });
 
 /* ============ Live clock (GMT-6, sin DST) ============ */
 function tickClock() {
@@ -336,14 +444,34 @@ const shotsEl = document.getElementById("case-shots");
 function renderShots(p) {
   if (!p.shots || !p.shots.length) { shotsEl.hidden = true; shotsEl.innerHTML = ""; return; }
   shotsEl.hidden = false;
-  shotsEl.innerHTML = `<div class="shots__head"><h3>Key screens</h3><span>${p.shots.length} screens · tap to zoom</span></div>
-    <ul class="shots" role="list" data-n="${p.shots.length}">${p.shots.map((s, i) => `
+  const item = (s, i) => `
       <li><button class="shot" type="button" data-i="${i}" aria-label="Open screen ${i + 1} of ${p.shots.length}: ${s.cap}">
         <span class="shot__img"><img src="${s.src}" alt="" loading="lazy" decoding="async"></span>
         <span class="shot__cap">${s.cap}</span>
-      </button></li>`).join("")}</ul>`;
+      </button></li>`;
+  const idx = p.shots.map((s, i) => ({ s, i }));
+  const desk = idx.filter((x) => x.s.view !== "mobile"), mob = idx.filter((x) => x.s.view === "mobile");
+  const nav = `<span class="shots__nav"><button type="button" class="shots__arrow" data-dir="-1" aria-label="Previous screens">\u2190</button><button type="button" class="shots__arrow" data-dir="1" aria-label="Next screens">\u2192</button></span>`;
+  const group = (label, list, cls) => !list.length ? "" : `
+    <div class="shots__group"><h4>${label}</h4><span class="shots__count">${list.length} ${list.length === 1 ? "screen" : "screens"}</span>${nav}</div>
+    <ul class="shots ${cls}" role="list" data-n="${list.length}">${list.map((x) => item(x.s, x.i)).join("")}</ul>`;
+  shotsEl.innerHTML = `<div class="shots__head"><h3>Key screens</h3><span>${p.shots.length} screens · tap to zoom</span></div>${group("Desktop", desk, "")}${group("Responsive", mob, "shots--r")}`;
 }
+function updateShotNav() {
+  shotsEl.querySelectorAll(".shots").forEach((u) => {
+    const nv = u.previousElementSibling && u.previousElementSibling.querySelector(".shots__nav");
+    if (nv) nv.style.visibility = u.scrollWidth > u.clientWidth + 2 ? "" : "hidden";
+  });
+}
+window.addEventListener("resize", updateShotNav);
 shotsEl.addEventListener("click", (e) => {
+  const arrow = e.target.closest(".shots__arrow");
+  if (arrow) {
+    const list = arrow.closest(".shots__group").nextElementSibling;
+    const card = list.querySelector("li");
+    list.scrollBy({ left: +arrow.dataset.dir * (card.offsetWidth + 16), behavior: reducedMotion ? "auto" : "smooth" });
+    return;
+  }
   const b = e.target.closest(".shot");
   if (b) openLightbox(activeCase, +b.dataset.i, b);
 });
@@ -409,6 +537,7 @@ function openCase(idx, { focus = true } = {}) {
   document.getElementById("case-year").textContent = p.year;
   document.getElementById("case-role").textContent = p.role;
   document.getElementById("case-scope").textContent = p.scope;
+  document.getElementById("case-platform").textContent = p.platform || "Desktop · Responsive";
   document.getElementById("case-tags").innerHTML = p.tags.map((t) => `<li>${t}</li>`).join("");
 
   renderPlayer(p);
@@ -419,6 +548,7 @@ function openCase(idx, { focus = true } = {}) {
   document.getElementById("case-next-title").textContent = PROJECTS[(idx + 1) % PROJECTS.length].title;
 
   caseEl.hidden = false;
+  requestAnimationFrame(() => requestAnimationFrame(updateShotNav));
   requestAnimationFrame(() => requestAnimationFrame(() => caseEl.classList.add("is-open")));
   document.body.classList.add("case-open");
   document.documentElement.classList.add("case-open");
